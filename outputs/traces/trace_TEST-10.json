@@ -1,0 +1,97 @@
+{
+  "last_step": "action/0",
+  "run_id": "0534c14b4c87253039c8f40e5626fc11",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:24:32.102888+00:00",
+    "finish": "2026-12-11T13:24:32.109260+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_10",
+  "trigger": null,
+  "trace": {
+    "trigger": [
+      {
+        "path": "trigger",
+        "timestamp": "2026-12-11T13:24:32.102959+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_10_inc_10_rule_06_vypnutie_klimatizacie_cez_neucinnu_scenu",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_10",
+              "last_triggered": "2026-12-11T13:00:55.577911+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-10 (INC-10 / RULE-06): Vypnutie klimatizacie cez neucinnu scenu"
+            },
+            "last_changed": "2026-12-11T13:24:30.579507+00:00",
+            "last_reported": "2026-12-11T13:24:30.579507+00:00",
+            "last_updated": "2026-12-11T13:24:30.579507+00:00",
+            "context": {
+              "id": "01M9JMDN7JC9Q45B2H2RRM8EN1",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "platform": null
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:24:32.103396+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMDPQ6RGXS55D11Z26KFXM",
+            "parent_id": "01M9JMDPQ6300QEMS80EEEKMBB",
+            "user_id": null
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "scene",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "scene.smartthings_ac_off"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_10",
+    "alias": "TEST-10 (INC-10 / RULE-06): Vypnutie klimatizacie cez neucinnu scenu",
+    "description": "Testovacia konfigurácia pre INC-10 (RULE-06): fire-and-forget volanie scene.turn_on na existujúcu scénu scene.smartthings_ac_off bez spätného overenia stavu climate.klimatizacia.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "time",
+        "at": "22:00:00"
+      }
+    ],
+    "action": [
+      {
+        "action": "scene.turn_on",
+        "target": {
+          "entity_id": "scene.smartthings_ac_off"
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMDPQ6RGXS55D11Z26KFXM",
+    "parent_id": "01M9JMDPQ6300QEMS80EEEKMBB",
+    "user_id": null
+  }
+}

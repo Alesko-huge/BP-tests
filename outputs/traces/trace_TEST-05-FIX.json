@@ -1,0 +1,149 @@
+{
+  "last_step": "action/0",
+  "run_id": "3099e6c5af73e049485ffea2f210d073",
+  "state": "stopped",
+  "script_execution": "aborted",
+  "timestamp": {
+    "start": "2026-12-11T13:23:05.646864+00:00",
+    "finish": "2026-12-11T13:23:10.650776+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_05_fix",
+  "trigger": "state of binary_sensor.pohyb_chodba",
+  "trace": {
+    "trigger/0": [
+      {
+        "path": "trigger/0",
+        "timestamp": "2026-12-11T13:23:05.646922+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_05_fix_inc_05_rule_04_explicitne_continue_on_timeout_false",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_05_fix",
+              "last_triggered": "2026-12-11T12:59:29.438944+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-05-FIX (INC-05 / RULE-04): Explicitne continue_on_timeout false"
+            },
+            "last_changed": "2026-12-11T13:23:03.994363+00:00",
+            "last_reported": "2026-12-11T13:23:03.994363+00:00",
+            "last_updated": "2026-12-11T13:23:03.994363+00:00",
+            "context": {
+              "id": "01M9JMB0NRXF6J01K35ARBXV7V",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "id": "0",
+            "idx": "0",
+            "alias": null,
+            "platform": "state",
+            "entity_id": "binary_sensor.pohyb_chodba",
+            "from_state": {
+              "entity_id": "binary_sensor.pohyb_chodba",
+              "state": "off",
+              "attributes": {
+                "device_class": "motion",
+                "friendly_name": "pohyb chodba"
+              },
+              "last_changed": "2026-12-11T13:23:04.639820+00:00",
+              "last_reported": "2026-12-11T13:23:04.639820+00:00",
+              "last_updated": "2026-12-11T13:23:04.639820+00:00",
+              "context": {
+                "id": "01M9JMB19Y5KEQRY379WEYC33G",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "to_state": {
+              "entity_id": "binary_sensor.pohyb_chodba",
+              "state": "on",
+              "attributes": {
+                "device_class": "motion",
+                "friendly_name": "pohyb chodba"
+              },
+              "last_changed": "2026-12-11T13:23:05.646524+00:00",
+              "last_reported": "2026-12-11T13:23:05.646524+00:00",
+              "last_updated": "2026-12-11T13:23:05.646524+00:00",
+              "context": {
+                "id": "01M9JMB29DKKQ8MNW8K4639HEA",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "for": null,
+            "attribute": null,
+            "description": "state of binary_sensor.pohyb_chodba"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:23:05.647166+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMB29EJX9XR8AKDZR26KG8",
+            "parent_id": "01M9JMB29DKKQ8MNW8K4639HEA",
+            "user_id": null
+          },
+          "wait": {
+            "remaining": 0.0,
+            "completed": false,
+            "trigger": null
+          }
+        },
+        "error": "TimeoutError",
+        "result": {
+          "wait": {
+            "remaining": 0.0,
+            "completed": false,
+            "trigger": null
+          },
+          "timeout": true
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_05_fix",
+    "alias": "TEST-05-FIX (INC-05 / RULE-04): Explicitne continue_on_timeout false",
+    "description": "Oprava INC-05 (RULE-04): explicitné doplnenie continue_on_timeout: false okamžite ukončí beh po vypršaní timeoutu.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "binary_sensor.pohyb_chodba",
+        "to": "on"
+      }
+    ],
+    "action": [
+      {
+        "wait_for_trigger": [
+          {
+            "platform": "state",
+            "entity_id": "input_boolean.nocny_rezim",
+            "to": "off"
+          }
+        ],
+        "timeout": "00:00:05",
+        "continue_on_timeout": false
+      },
+      {
+        "action": "light.turn_on",
+        "target": {
+          "entity_id": "light.chodba_plny_jas"
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMB29EJX9XR8AKDZR26KG8",
+    "parent_id": "01M9JMB29DKKQ8MNW8K4639HEA",
+    "user_id": null
+  }
+}

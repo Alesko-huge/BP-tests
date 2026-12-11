@@ -1,0 +1,190 @@
+{
+  "last_step": "action/1",
+  "run_id": "0607b2c47bf20d41af91fb90e58c675d",
+  "state": "stopped",
+  "script_execution": "cancelled",
+  "timestamp": {
+    "start": "2026-12-11T13:24:48.926396+00:00",
+    "finish": "2026-12-11T13:24:50.558669+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_11",
+  "trigger": "state of input_boolean.start_electric_heater",
+  "trace": {
+    "trigger/0": [
+      {
+        "path": "trigger/0",
+        "timestamp": "2026-12-11T13:24:48.926431+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_11_dokumentacia_ha_rule_01_blokujuci_delay_2h_pred_switch_turn_off",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_11",
+              "last_triggered": "2026-12-11T13:01:12.487082+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-11 (Dokumentacia HA / RULE-01): Blokujuci delay 2h pred switch.turn_off"
+            },
+            "last_changed": "2026-12-11T13:24:47.402330+00:00",
+            "last_reported": "2026-12-11T13:24:47.402330+00:00",
+            "last_updated": "2026-12-11T13:24:47.402330+00:00",
+            "context": {
+              "id": "01M9JME5N9WB51YH8PXYVX8A9Q",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "id": "0",
+            "idx": "0",
+            "alias": null,
+            "platform": "state",
+            "entity_id": "input_boolean.start_electric_heater",
+            "from_state": {
+              "entity_id": "input_boolean.start_electric_heater",
+              "state": "off",
+              "attributes": {
+                "editable": false
+              },
+              "last_changed": "2026-12-11T13:24:47.921409+00:00",
+              "last_reported": "2026-12-11T13:24:47.921409+00:00",
+              "last_updated": "2026-12-11T13:24:47.921409+00:00",
+              "context": {
+                "id": "01M9JME65GQ93HMZ0CAV9RTRY6",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "to_state": {
+              "entity_id": "input_boolean.start_electric_heater",
+              "state": "on",
+              "attributes": {
+                "editable": false
+              },
+              "last_changed": "2026-12-11T13:24:48.926170+00:00",
+              "last_reported": "2026-12-11T13:24:48.926170+00:00",
+              "last_updated": "2026-12-11T13:24:48.926170+00:00",
+              "context": {
+                "id": "01M9JME74XW15J315JK4HTTPCK",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "for": null,
+            "attribute": null,
+            "description": "state of input_boolean.start_electric_heater"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:24:48.926594+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JME74YHH3VAAFQRTFPH6WK",
+            "parent_id": "01M9JME74XW15J315JK4HTTPCK",
+            "user_id": null
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "switch",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "switch.electric_heater"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/0/0": [
+      {
+        "path": "action/0/0",
+        "timestamp": "2026-12-11T13:24:48.927033+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "switch.electric_heater",
+            "state": "on",
+            "attributes": {
+              "friendly_name": "Electric Heater"
+            },
+            "last_changed": "2026-12-11T13:24:48.928934+00:00",
+            "last_reported": "2026-12-11T13:24:48.928934+00:00",
+            "last_updated": "2026-12-11T13:24:48.928934+00:00",
+            "context": {
+              "id": "01M9JME74YHH3VAAFQRTFPH6WK",
+              "parent_id": "01M9JME74XW15J315JK4HTTPCK",
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.electric_heater_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/1": [
+      {
+        "path": "action/1",
+        "timestamp": "2026-12-11T13:24:48.927374+00:00",
+        "result": {
+          "delay": 10.0,
+          "done": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_11",
+    "alias": "TEST-11 (Dokumentacia HA / RULE-01): Blokujuci delay 2h pred switch.turn_off",
+    "description": "Testovacia konfigurácia pre RULE-01 (Dokumentácia HA Timer): dlhé in-memory čakanie delay: '02:00:00' pred vypnutím kritickej záťaže zaniká pri automation.reload alebo reštarte HA.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "input_boolean.start_electric_heater",
+        "to": "on"
+      }
+    ],
+    "action": [
+      {
+        "action": "switch.turn_on",
+        "target": {
+          "entity_id": "switch.electric_heater"
+        }
+      },
+      {
+        "delay": "00:00:10"
+      },
+      {
+        "action": "switch.turn_off",
+        "target": {
+          "entity_id": "switch.electric_heater"
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JME74YHH3VAAFQRTFPH6WK",
+    "parent_id": "01M9JME74XW15J315JK4HTTPCK",
+    "user_id": null
+  }
+}

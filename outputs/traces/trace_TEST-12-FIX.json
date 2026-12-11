@@ -1,0 +1,178 @@
+{
+  "last_step": "action/0/0",
+  "run_id": "0f84f6bfb462376d93361803a5a60381",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:25:10.797721+00:00",
+    "finish": "2026-12-11T13:25:10.799115+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_12_fix",
+  "trigger": "state of binary_sensor.dvere",
+  "trace": {
+    "trigger/0": [
+      {
+        "path": "trigger/0",
+        "timestamp": "2026-12-11T13:25:10.797772+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_12_fix_anik_et_al_2026_rule_09_kanonicka_hodnota_stavu_on_na_binary_sensor",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_12_fix",
+              "last_triggered": "2026-12-11T13:01:34.255886+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-12-FIX (Anik et al. 2026 / RULE-09): Kanonicka hodnota stavu on na binary_sensor"
+            },
+            "last_changed": "2026-12-11T13:25:09.280760+00:00",
+            "last_reported": "2026-12-11T13:25:09.280760+00:00",
+            "last_updated": "2026-12-11T13:25:09.280760+00:00",
+            "context": {
+              "id": "01M9JMEV10MBNA9BS78PVRRSBM",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "id": "0",
+            "idx": "0",
+            "alias": null,
+            "platform": "state",
+            "entity_id": "binary_sensor.dvere",
+            "from_state": {
+              "entity_id": "binary_sensor.dvere",
+              "state": "off",
+              "attributes": {
+                "device_class": "door",
+                "friendly_name": "dvere"
+              },
+              "last_changed": "2026-12-11T13:25:09.792004+00:00",
+              "last_reported": "2026-12-11T13:25:09.792004+00:00",
+              "last_updated": "2026-12-11T13:25:09.792004+00:00",
+              "context": {
+                "id": "01M9JMEVGYJKXWZ3RA1RPGJHPZ",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "to_state": {
+              "entity_id": "binary_sensor.dvere",
+              "state": "on",
+              "attributes": {
+                "device_class": "door",
+                "friendly_name": "dvere"
+              },
+              "last_changed": "2026-12-11T13:25:10.797422+00:00",
+              "last_reported": "2026-12-11T13:25:10.797422+00:00",
+              "last_updated": "2026-12-11T13:25:10.797422+00:00",
+              "context": {
+                "id": "01M9JMEWGC5C6Q455NW545NKJM",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "for": null,
+            "attribute": null,
+            "description": "state of binary_sensor.dvere"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:25:10.797947+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMEWGD3DE2WG4B4MNVYTHW",
+            "parent_id": "01M9JMEWGC5C6Q455NW545NKJM",
+            "user_id": null
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "light",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "light.obyvacka"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/0/0": [
+      {
+        "path": "action/0/0",
+        "timestamp": "2026-12-11T13:25:10.798543+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "light.obyvacka",
+            "state": "on",
+            "attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": "onoff",
+              "friendly_name": "obyvacka",
+              "supported_features": 0
+            },
+            "last_changed": "2026-12-11T13:25:10.799593+00:00",
+            "last_reported": "2026-12-11T13:25:10.799593+00:00",
+            "last_updated": "2026-12-11T13:25:10.799593+00:00",
+            "context": {
+              "id": "01M9JMEWGD3DE2WG4B4MNVYTHW",
+              "parent_id": "01M9JMEWGC5C6Q455NW545NKJM",
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.obyvacka_light_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_12_fix",
+    "alias": "TEST-12-FIX (Anik et al. 2026 / RULE-09): Kanonicka hodnota stavu on na binary_sensor",
+    "description": "Oprava pre RULE-09: nahradenie neplatného stavu 'Open' kanonickou hodnotou 'on' uzavretej domény binary_sensor.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "binary_sensor.dvere",
+        "to": "on"
+      }
+    ],
+    "action": [
+      {
+        "action": "light.turn_on",
+        "target": {
+          "entity_id": "light.obyvacka"
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMEWGD3DE2WG4B4MNVYTHW",
+    "parent_id": "01M9JMEWGC5C6Q455NW545NKJM",
+    "user_id": null
+  }
+}

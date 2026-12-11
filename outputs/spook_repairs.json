@@ -1,0 +1,134 @@
+[
+  {
+    "breaks_in_ha_version": null,
+    "created": "2026-12-09T15:00:51.680874+00:00",
+    "dismissed_version": null,
+    "ignored": false,
+    "domain": "homeassistant",
+    "is_fixable": false,
+    "issue_domain": null,
+    "issue_id": "country_not_configured",
+    "learn_more_url": "homeassistant://config/general",
+    "severity": "warning",
+    "translation_key": "country_not_configured",
+    "translation_placeholders": null
+  },
+  {
+    "breaks_in_ha_version": null,
+    "created": "2026-12-09T15:03:17.615213+00:00",
+    "dismissed_version": null,
+    "ignored": false,
+    "domain": "spook",
+    "is_fixable": true,
+    "issue_domain": "homeassistant",
+    "issue_id": "unused_blueprints_script:homeassistant/confirmable_notification.yaml",
+    "learn_more_url": "https://spook.boo/homeassistant#unused-blueprints",
+    "severity": "warning",
+    "translation_key": "unused_blueprints",
+    "translation_placeholders": {
+      "blueprint": "Confirmable Notification",
+      "domain": "script"
+    }
+  },
+  {
+    "breaks_in_ha_version": null,
+    "created": "2026-12-09T15:03:17.790397+00:00",
+    "dismissed_version": null,
+    "ignored": false,
+    "domain": "spook",
+    "is_fixable": true,
+    "issue_domain": "homeassistant",
+    "issue_id": "unused_blueprints_automation:homeassistant/notify_leaving_zone.yaml",
+    "learn_more_url": "https://spook.boo/homeassistant#unused-blueprints",
+    "severity": "warning",
+    "translation_key": "unused_blueprints",
+    "translation_placeholders": {
+      "blueprint": "Zone Notification",
+      "domain": "automation"
+    }
+  },
+  {
+    "breaks_in_ha_version": null,
+    "created": "2026-12-09T15:03:17.809706+00:00",
+    "dismissed_version": null,
+    "ignored": false,
+    "domain": "spook",
+    "is_fixable": true,
+    "issue_domain": "homeassistant",
+    "issue_id": "unused_blueprints_automation:homeassistant/motion_light.yaml",
+    "learn_more_url": "https://spook.boo/homeassistant#unused-blueprints",
+    "severity": "warning",
+    "translation_key": "unused_blueprints",
+    "translation_placeholders": {
+      "blueprint": "Motion-activated Light",
+      "domain": "automation"
+    }
+  },
+  {
+    "breaks_in_ha_version": null,
+    "created": "2026-12-10T15:54:59.878751+00:00",
+    "dismissed_version": null,
+    "ignored": false,
+    "domain": "spook",
+    "is_fixable": true,
+    "issue_domain": "homeassistant",
+    "issue_id": "empty_areas_obyvacka",
+    "learn_more_url": "https://spook.boo/homeassistant#empty-areas",
+    "severity": "warning",
+    "translation_key": "empty_areas",
+    "translation_placeholders": {
+      "area": "Obývačka"
+    }
+  },
+  {
+    "breaks_in_ha_version": null,
+    "created": "2026-12-10T15:54:59.879864+00:00",
+    "dismissed_version": null,
+    "ignored": false,
+    "domain": "spook",
+    "is_fixable": true,
+    "issue_domain": "homeassistant",
+    "issue_id": "empty_areas_kuchyna",
+    "learn_more_url": "https://spook.boo/homeassistant#empty-areas",
+    "severity": "warning",
+    "translation_key": "empty_areas",
+    "translation_placeholders": {
+      "area": "Kuchyňa"
+    }
+  },
+  {
+    "breaks_in_ha_version": null,
+    "created": "2026-12-10T15:54:59.880578+00:00",
+    "dismissed_version": null,
+    "ignored": false,
+    "domain": "spook",
+    "is_fixable": true,
+    "issue_domain": "homeassistant",
+    "issue_id": "empty_areas_spalna",
+    "learn_more_url": "https://spook.boo/homeassistant#empty-areas",
+    "severity": "warning",
+    "translation_key": "empty_areas",
+    "translation_placeholders": {
+      "area": "Spálňa"
+    }
+  },
+  {
+    "breaks_in_ha_version": null,
+    "created": "2026-12-11T13:25:14.733364+00:00",
+    "dismissed_version": null,
+    "ignored": false,
+    "domain": "spook",
+    "is_fixable": false,
+    "issue_domain": "automation",
+    "issue_id": "automation_unknown_state_references_automation.test_12_anik_et_al_2026_rule_09_neplatna_hodnota_stavu_open_na_binary_sensor_a2b22ebf",
+    "learn_more_url": "https://spook.boo/automation#unknown-referenced-states",
+    "severity": "warning",
+    "translation_key": "automation_unknown_state_references",
+    "translation_placeholders": {
+      "states": "- `Open` for `binary_sensor.dvere`",
+      "automation": "TEST-12 (Anik et al. 2026 / RULE-09): Neplatna hodnota stavu Open na binary_sensor",
+      "edit": "/config/automation/edit/test_inc_12",
+      "entity_id": "automation.test_12_anik_et_al_2026_rule_09_neplatna_hodnota_stavu_open_na_binary_sensor"
+    }
+  }
+]

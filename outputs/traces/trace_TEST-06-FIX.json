@@ -1,0 +1,192 @@
+{
+  "last_step": "action/2/else/0",
+  "run_id": "27c710f48dde7fbcd206ebaeefd58bf0",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:23:15.548783+00:00",
+    "finish": "2026-12-11T13:23:20.553546+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_06_fix",
+  "trigger": null,
+  "trace": {
+    "trigger": [
+      {
+        "path": "trigger",
+        "timestamp": "2026-12-11T13:23:15.548841+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_06_fix_inc_06_rule_06_overenie_stavu_ventilu_s_wait_template",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_06_fix",
+              "last_triggered": "2026-12-11T12:59:39.265829+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-06-FIX (INC-06 / RULE-06): Overenie stavu ventilu s wait_template"
+            },
+            "last_changed": "2026-12-11T13:23:14.940249+00:00",
+            "last_reported": "2026-12-11T13:23:14.940249+00:00",
+            "last_updated": "2026-12-11T13:23:14.940249+00:00",
+            "context": {
+              "id": "01M9JMBBBVC0NAARM3WJ1HEWHF",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "platform": null
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:23:15.549252+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMBBYW215WE3N9TZVNSBB3",
+            "parent_id": "01M9JMBBYWKE5ZFK7NE9ZE53SV",
+            "user_id": null
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "switch",
+            "service": "turn_off",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "switch.hlavny_ventil_vody"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/1": [
+      {
+        "path": "action/1",
+        "timestamp": "2026-12-11T13:23:15.549888+00:00",
+        "changed_variables": {
+          "wait": {
+            "remaining": 0.0,
+            "completed": false
+          }
+        },
+        "result": {
+          "wait": {
+            "remaining": 0.0,
+            "completed": false
+          }
+        }
+      }
+    ],
+    "action/2": [
+      {
+        "path": "action/2",
+        "timestamp": "2026-12-11T13:23:20.552018+00:00",
+        "result": {
+          "choice": "else"
+        }
+      }
+    ],
+    "action/2/if": [
+      {
+        "path": "action/2/if",
+        "timestamp": "2026-12-11T13:23:20.552219+00:00",
+        "result": {
+          "result": false
+        }
+      }
+    ],
+    "action/2/if/condition/0": [
+      {
+        "path": "action/2/if/condition/0",
+        "timestamp": "2026-12-11T13:23:20.552291+00:00",
+        "result": {
+          "result": false,
+          "entities": []
+        }
+      }
+    ],
+    "action/2/else/0": [
+      {
+        "path": "action/2/else/0",
+        "timestamp": "2026-12-11T13:23:20.552699+00:00",
+        "result": {
+          "params": {
+            "domain": "notify",
+            "service": "persistent_notification",
+            "service_data": {
+              "title": "Porucha uzáveru vody",
+              "message": "Upozornenie: Hlavný ventil vody neprešiel do stavu off (entita je unavailable alebo neodpovedá)."
+            },
+            "target": {}
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_06_fix",
+    "alias": "TEST-06-FIX (INC-06 / RULE-06): Overenie stavu ventilu s wait_template",
+    "description": "Oprava INC-06 (RULE-06): overenie cieľového stavu entity pomocou wait_template s timeoutom a odoslaním varovania pri zlyhaní.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "time",
+        "at": "21:00:00"
+      }
+    ],
+    "action": [
+      {
+        "action": "switch.turn_off",
+        "target": {
+          "entity_id": "switch.hlavny_ventil_vody"
+        }
+      },
+      {
+        "wait_template": "{{ is_state('switch.hlavny_ventil_vody', 'off') }}",
+        "timeout": "00:00:05",
+        "continue_on_timeout": true
+      },
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ wait.completed }}"
+          }
+        ],
+        "then": [
+          {
+            "action": "notify.persistent_notification",
+            "data": {
+              "title": "Voda uzavretá",
+              "message": "Hlavný ventil vody bol úspešne uzavretý a stav overený."
+            }
+          }
+        ],
+        "else": [
+          {
+            "action": "notify.persistent_notification",
+            "data": {
+              "title": "Porucha uzáveru vody",
+              "message": "Upozornenie: Hlavný ventil vody neprešiel do stavu off (entita je unavailable alebo neodpovedá)."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMBBYW215WE3N9TZVNSBB3",
+    "parent_id": "01M9JMBBYWKE5ZFK7NE9ZE53SV",
+    "user_id": null
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "last_step": "action/0/0",
+  "run_id": "21dde4b6fec8e4ddaea4e41f284a897b",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:22:48.024099+00:00",
+    "finish": "2026-12-11T13:22:48.026725+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_04",
+  "trigger": "state of binary_sensor.bedroom_shelly_switch",
+  "trace": {
+    "trigger/0": [
+      {
+        "path": "trigger/0",
+        "timestamp": "2026-12-11T13:22:48.024256+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_04_inc_04_rule_05_shelly_spinac_bez_filtra_not_from",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_04",
+              "last_triggered": "2026-12-11T12:59:11.978206+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-04 (INC-04 / RULE-05): Shelly spinac bez filtra not_from"
+            },
+            "last_changed": "2026-12-11T13:22:46.434547+00:00",
+            "last_reported": "2026-12-11T13:22:46.434547+00:00",
+            "last_updated": "2026-12-11T13:22:46.434547+00:00",
+            "context": {
+              "id": "01M9JMAFH1MFB8GQFXGSA33C0S",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "id": "0",
+            "idx": "0",
+            "alias": null,
+            "platform": "state",
+            "entity_id": "binary_sensor.bedroom_shelly_switch",
+            "from_state": {
+              "entity_id": "binary_sensor.bedroom_shelly_switch",
+              "state": "unavailable",
+              "attributes": {},
+              "last_changed": "2026-12-11T13:22:47.020529+00:00",
+              "last_reported": "2026-12-11T13:22:47.020529+00:00",
+              "last_updated": "2026-12-11T13:22:47.020529+00:00",
+              "context": {
+                "id": "01M9JMAG3CXHWM3ESV6NEXY8YY",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "to_state": {
+              "entity_id": "binary_sensor.bedroom_shelly_switch",
+              "state": "on",
+              "attributes": {},
+              "last_changed": "2026-12-11T13:22:48.023966+00:00",
+              "last_reported": "2026-12-11T13:22:48.023966+00:00",
+              "last_updated": "2026-12-11T13:22:48.023966+00:00",
+              "context": {
+                "id": "01M9JMAH2QK2PFTH6NYKJYQKMZ",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "for": null,
+            "attribute": null,
+            "description": "state of binary_sensor.bedroom_shelly_switch"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:22:48.024759+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMAH2R2T8HEC01K1198KFN",
+            "parent_id": "01M9JMAH2QK2PFTH6NYKJYQKMZ",
+            "user_id": null
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "light",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "light.bedroom_light"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/0/0": [
+      {
+        "path": "action/0/0",
+        "timestamp": "2026-12-11T13:22:48.026087+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "light.bedroom_light",
+            "state": "on",
+            "attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": "onoff",
+              "friendly_name": "bedroom light",
+              "supported_features": 0
+            },
+            "last_changed": "2026-12-11T13:22:48.027226+00:00",
+            "last_reported": "2026-12-11T13:22:48.027226+00:00",
+            "last_updated": "2026-12-11T13:22:48.027226+00:00",
+            "context": {
+              "id": "01M9JMAH2R2T8HEC01K1198KFN",
+              "parent_id": "01M9JMAH2QK2PFTH6NYKJYQKMZ",
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.bedroom_light_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_04",
+    "alias": "TEST-04 (INC-04 / RULE-05): Shelly spinac bez filtra not_from",
+    "description": "Testovacia konfigurácia pre INC-04 (RULE-05): prechod Shelly spínača z unavailable do on po obnove Wi-Fi aktivuje trigger a rozsvieti svetlo v spálni.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "binary_sensor.bedroom_shelly_switch",
+        "to": "on"
+      }
+    ],
+    "action": [
+      {
+        "action": "light.turn_on",
+        "target": {
+          "entity_id": "light.bedroom_light"
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMAH2R2T8HEC01K1198KFN",
+    "parent_id": "01M9JMAH2QK2PFTH6NYKJYQKMZ",
+    "user_id": null
+  }
+}

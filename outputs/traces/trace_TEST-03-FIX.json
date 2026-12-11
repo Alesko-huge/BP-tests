@@ -1,0 +1,275 @@
+{
+  "last_step": "action/2/else/0",
+  "run_id": "a3fa03c597bc57f126154243da300edc",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:22:39.851266+00:00",
+    "finish": "2026-12-11T13:22:44.855848+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_03_fix",
+  "trigger": "numeric state of sensor.fve_prebytok",
+  "trace": {
+    "trigger/0": [
+      {
+        "path": "trigger/0",
+        "timestamp": "2026-12-11T13:22:39.851344+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_03_fix_inc_03_rule_06_nabijanie_z_fve_s_overenim_vykonu_500_w",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_03_fix",
+              "last_triggered": "2026-12-11T12:59:03.836154+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-03-FIX (INC-03 / RULE-06): Nabijanie z FVE s overenim vykonu > 500 W"
+            },
+            "last_changed": "2026-12-11T13:22:38.776150+00:00",
+            "last_reported": "2026-12-11T13:22:38.776150+00:00",
+            "last_updated": "2026-12-11T13:22:38.776150+00:00",
+            "context": {
+              "id": "01M9JMA81PT3B779ABFQDZY6FX",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "id": "0",
+            "idx": "0",
+            "alias": null,
+            "platform": "numeric_state",
+            "entity_id": "sensor.fve_prebytok",
+            "below": null,
+            "above": 1500.0,
+            "from_state": {
+              "entity_id": "sensor.fve_prebytok",
+              "state": "1400.0",
+              "attributes": {
+                "unit_of_measurement": "W",
+                "friendly_name": "fve prebytok"
+              },
+              "last_changed": "2026-12-11T13:22:39.344220+00:00",
+              "last_reported": "2026-12-11T13:22:39.344220+00:00",
+              "last_updated": "2026-12-11T13:22:39.344220+00:00",
+              "context": {
+                "id": "01M9JMA8KFS2EHFQSMHP0R3VSX",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "to_state": {
+              "entity_id": "sensor.fve_prebytok",
+              "state": "2000.0",
+              "attributes": {
+                "unit_of_measurement": "W",
+                "friendly_name": "fve prebytok"
+              },
+              "last_changed": "2026-12-11T13:22:39.850849+00:00",
+              "last_reported": "2026-12-11T13:22:39.850849+00:00",
+              "last_updated": "2026-12-11T13:22:39.850849+00:00",
+              "context": {
+                "id": "01M9JMA939S20JN95D5PW3DBB8",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "for": null,
+            "description": "numeric state of sensor.fve_prebytok"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:22:39.851609+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMA93BGH1C4YB99ETME146",
+            "parent_id": "01M9JMA939S20JN95D5PW3DBB8",
+            "user_id": null
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "switch",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "switch.wallbox_charge"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/0/0": [
+      {
+        "path": "action/0/0",
+        "timestamp": "2026-12-11T13:22:39.852175+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "switch.wallbox_charge",
+            "state": "on",
+            "attributes": {
+              "friendly_name": "wallbox charge"
+            },
+            "last_changed": "2026-12-10T15:54:16.103147+00:00",
+            "last_reported": "2026-12-10T15:54:18.840425+00:00",
+            "last_updated": "2026-12-10T15:54:16.103147+00:00",
+            "context": {
+              "id": "01M9GAK5578QQ9JCHBZ42A7GC5",
+              "parent_id": null,
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.wallbox_charge_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/1": [
+      {
+        "path": "action/1",
+        "timestamp": "2026-12-11T13:22:39.852847+00:00",
+        "changed_variables": {
+          "wait": {
+            "remaining": 0.0,
+            "completed": false,
+            "trigger": null
+          }
+        },
+        "result": {
+          "result": false,
+          "state": 0.0,
+          "wanted_state_above": 500.0
+        }
+      }
+    ],
+    "action/2": [
+      {
+        "path": "action/2",
+        "timestamp": "2026-12-11T13:22:44.854107+00:00",
+        "result": {
+          "choice": "else"
+        }
+      }
+    ],
+    "action/2/if": [
+      {
+        "path": "action/2/if",
+        "timestamp": "2026-12-11T13:22:44.854441+00:00",
+        "result": {
+          "result": false
+        }
+      }
+    ],
+    "action/2/if/condition/0": [
+      {
+        "path": "action/2/if/condition/0",
+        "timestamp": "2026-12-11T13:22:44.854531+00:00",
+        "result": {
+          "result": false,
+          "entities": []
+        }
+      }
+    ],
+    "action/2/else/0": [
+      {
+        "path": "action/2/else/0",
+        "timestamp": "2026-12-11T13:22:44.855155+00:00",
+        "result": {
+          "params": {
+            "domain": "notify",
+            "service": "persistent_notification",
+            "service_data": {
+              "title": "Chyba nabíjania",
+              "message": "Upozornenie: Wallbox nezaznamenal odber prúdu. Nabíjanie zlyhalo."
+            },
+            "target": {}
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_03_fix",
+    "alias": "TEST-03-FIX (INC-03 / RULE-06): Nabijanie z FVE s overenim vykonu > 500 W",
+    "description": "Oprava INC-03 (RULE-06): po odoslaní príkazu čaká na nárast výkonu (sensor.ev_charging_power > 500 W) s definovaným timeoutom a chybovou vetvou pri zlyhaní.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "numeric_state",
+        "entity_id": "sensor.fve_prebytok",
+        "above": 1500
+      }
+    ],
+    "action": [
+      {
+        "action": "switch.turn_on",
+        "target": {
+          "entity_id": "switch.wallbox_charge"
+        }
+      },
+      {
+        "wait_for_trigger": [
+          {
+            "platform": "numeric_state",
+            "entity_id": "sensor.ev_charging_power",
+            "above": 500
+          }
+        ],
+        "timeout": "00:00:05",
+        "continue_on_timeout": true
+      },
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ wait.completed }}"
+          }
+        ],
+        "then": [
+          {
+            "action": "notify.persistent_notification",
+            "data": {
+              "title": "Nabíjanie overené",
+              "message": "Overené: Nabíjanie EV prebieha z prebytkov FVE (výkon > 500 W)."
+            }
+          }
+        ],
+        "else": [
+          {
+            "action": "notify.persistent_notification",
+            "data": {
+              "title": "Chyba nabíjania",
+              "message": "Upozornenie: Wallbox nezaznamenal odber prúdu. Nabíjanie zlyhalo."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMA93BGH1C4YB99ETME146",
+    "parent_id": "01M9JMA939S20JN95D5PW3DBB8",
+    "user_id": null
+  }
+}

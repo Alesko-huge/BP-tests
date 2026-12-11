@@ -1,0 +1,353 @@
+{
+  "last_step": "action/0/repeat/sequence/1",
+  "run_id": "04713a862b50e0c509d779b58d466e8d",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:23:43.743284+00:00",
+    "finish": "2026-12-11T13:23:49.755978+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_08",
+  "trigger": "state of binary_sensor.pohyb",
+  "trace": {
+    "trigger/0": [
+      {
+        "path": "trigger/0",
+        "timestamp": "2026-12-11T13:23:43.743344+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_08_inc_08_rule_07_opakovany_cyklus_s_relativnou_akciou_light_toggle",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_08",
+              "last_triggered": "2026-12-11T13:00:07.219323+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-08 (INC-08 / RULE-07): Opakovany cyklus s relativnou akciou light.toggle"
+            },
+            "last_changed": "2026-12-11T13:23:42.173668+00:00",
+            "last_reported": "2026-12-11T13:23:42.173668+00:00",
+            "last_updated": "2026-12-11T13:23:42.173668+00:00",
+            "context": {
+              "id": "01M9JMC5YW39FHTDBACB4G5S1A",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "id": "0",
+            "idx": "0",
+            "alias": null,
+            "platform": "state",
+            "entity_id": "binary_sensor.pohyb",
+            "from_state": {
+              "entity_id": "binary_sensor.pohyb",
+              "state": "off",
+              "attributes": {
+                "device_class": "motion",
+                "friendly_name": "pohyb"
+              },
+              "last_changed": "2026-12-11T13:23:42.727038+00:00",
+              "last_reported": "2026-12-11T13:23:42.727038+00:00",
+              "last_updated": "2026-12-11T13:23:42.727038+00:00",
+              "context": {
+                "id": "01M9JMC6G5DJGPR2115RP5R62G",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "to_state": {
+              "entity_id": "binary_sensor.pohyb",
+              "state": "on",
+              "attributes": {
+                "device_class": "motion",
+                "friendly_name": "pohyb"
+              },
+              "last_changed": "2026-12-11T13:23:43.742833+00:00",
+              "last_reported": "2026-12-11T13:23:43.742833+00:00",
+              "last_updated": "2026-12-11T13:23:43.742833+00:00",
+              "context": {
+                "id": "01M9JMC7FQXRCJ0V2HKRBY7Z0T",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "for": null,
+            "attribute": null,
+            "description": "state of binary_sensor.pohyb"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:23:43.743550+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMC7FZENBXTTR8AGXMAPTD",
+            "parent_id": "01M9JMC7FQXRCJ0V2HKRBY7Z0T",
+            "user_id": null
+          }
+        }
+      }
+    ],
+    "action/0/repeat/sequence/0": [
+      {
+        "path": "action/0/repeat/sequence/0",
+        "timestamp": "2026-12-11T13:23:43.744341+00:00",
+        "changed_variables": {
+          "repeat": {
+            "first": true,
+            "index": 1,
+            "last": false
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "light",
+            "service": "toggle",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "light.chodba"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      },
+      {
+        "path": "action/0/repeat/sequence/0",
+        "timestamp": "2026-12-11T13:23:45.748682+00:00",
+        "changed_variables": {
+          "repeat": {
+            "first": false,
+            "index": 2,
+            "last": false
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "light",
+            "service": "toggle",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "light.chodba"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      },
+      {
+        "path": "action/0/repeat/sequence/0",
+        "timestamp": "2026-12-11T13:23:47.752219+00:00",
+        "changed_variables": {
+          "repeat": {
+            "first": false,
+            "index": 3,
+            "last": true
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "light",
+            "service": "toggle",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "light.chodba"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/0/repeat/sequence/0/0": [
+      {
+        "path": "action/0/repeat/sequence/0/0",
+        "timestamp": "2026-12-11T13:23:43.745817+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "light.chodba",
+            "state": "on",
+            "attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": "onoff",
+              "friendly_name": "chodba",
+              "supported_features": 0
+            },
+            "last_changed": "2026-12-11T13:23:47.754541+00:00",
+            "last_reported": "2026-12-11T13:23:47.754541+00:00",
+            "last_updated": "2026-12-11T13:23:47.754541+00:00",
+            "context": {
+              "id": "01M9JMC7FZENBXTTR8AGXMAPTD",
+              "parent_id": "01M9JMC7FQXRCJ0V2HKRBY7Z0T",
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.chodba_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      },
+      {
+        "path": "action/0/repeat/sequence/0/0",
+        "timestamp": "2026-12-11T13:23:45.749596+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "light.chodba",
+            "state": "on",
+            "attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": "onoff",
+              "friendly_name": "chodba",
+              "supported_features": 0
+            },
+            "last_changed": "2026-12-11T13:23:47.754541+00:00",
+            "last_reported": "2026-12-11T13:23:47.754541+00:00",
+            "last_updated": "2026-12-11T13:23:47.754541+00:00",
+            "context": {
+              "id": "01M9JMC7FZENBXTTR8AGXMAPTD",
+              "parent_id": "01M9JMC7FQXRCJ0V2HKRBY7Z0T",
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_off",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.chodba_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      },
+      {
+        "path": "action/0/repeat/sequence/0/0",
+        "timestamp": "2026-12-11T13:23:47.753488+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "light.chodba",
+            "state": "on",
+            "attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": "onoff",
+              "friendly_name": "chodba",
+              "supported_features": 0
+            },
+            "last_changed": "2026-12-11T13:23:47.754541+00:00",
+            "last_reported": "2026-12-11T13:23:47.754541+00:00",
+            "last_updated": "2026-12-11T13:23:47.754541+00:00",
+            "context": {
+              "id": "01M9JMC7FZENBXTTR8AGXMAPTD",
+              "parent_id": "01M9JMC7FQXRCJ0V2HKRBY7Z0T",
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.chodba_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/0/repeat/sequence/1": [
+      {
+        "path": "action/0/repeat/sequence/1",
+        "timestamp": "2026-12-11T13:23:43.746575+00:00",
+        "result": {
+          "delay": 2.0,
+          "done": true
+        }
+      },
+      {
+        "path": "action/0/repeat/sequence/1",
+        "timestamp": "2026-12-11T13:23:45.750523+00:00",
+        "result": {
+          "delay": 2.0,
+          "done": true
+        }
+      },
+      {
+        "path": "action/0/repeat/sequence/1",
+        "timestamp": "2026-12-11T13:23:47.754993+00:00",
+        "result": {
+          "delay": 2.0,
+          "done": true
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_08",
+    "alias": "TEST-08 (INC-08 / RULE-07): Opakovany cyklus s relativnou akciou light.toggle",
+    "description": "Testovacia konfigurácia pre INC-08 (RULE-07): repeat count: 3 volá neidempotentnú akciu light.toggle; 3 volania z off spôsobia osciláciu a 2 doručené príkazy nechajú svetlo zhasnuté.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "binary_sensor.pohyb",
+        "to": "on"
+      }
+    ],
+    "action": [
+      {
+        "repeat": {
+          "count": 3,
+          "sequence": [
+            {
+              "action": "light.toggle",
+              "target": {
+                "entity_id": "light.chodba"
+              }
+            },
+            {
+              "delay": "00:00:02"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMC7FZENBXTTR8AGXMAPTD",
+    "parent_id": "01M9JMC7FQXRCJ0V2HKRBY7Z0T",
+    "user_id": null
+  }
+}

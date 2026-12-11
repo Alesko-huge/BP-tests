@@ -1,0 +1,122 @@
+{
+  "last_step": "action/1",
+  "run_id": "9d9a9767748dcab75b796303d64079dd",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:23:12.853328+00:00",
+    "finish": "2026-12-11T13:23:12.855410+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_06",
+  "trigger": null,
+  "trace": {
+    "trigger": [
+      {
+        "path": "trigger",
+        "timestamp": "2026-12-11T13:23:12.853549+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_06_inc_06_rule_06_odstavenie_ventilu_vody_bez_overenia_stavu",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_06",
+              "last_triggered": "2026-12-11T12:59:36.604416+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-06 (INC-06 / RULE-06): Odstavenie ventilu vody bez overenia stavu"
+            },
+            "last_changed": "2026-12-11T13:23:12.263057+00:00",
+            "last_reported": "2026-12-11T13:23:12.263057+00:00",
+            "last_updated": "2026-12-11T13:23:12.263057+00:00",
+            "context": {
+              "id": "01M9JMB8R4J3YN8MPFNP3XFQ3A",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "platform": null
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:23:12.853960+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMB9ANK0GW66YMA46720DB",
+            "parent_id": "01M9JMB9AM29KBX9FVZHHTYXZQ",
+            "user_id": null
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "switch",
+            "service": "turn_off",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "switch.hlavny_ventil_vody"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/1": [
+      {
+        "path": "action/1",
+        "timestamp": "2026-12-11T13:23:12.854981+00:00",
+        "result": {
+          "params": {
+            "domain": "notify",
+            "service": "persistent_notification",
+            "service_data": {
+              "title": "Voda uzavretá",
+              "message": "Voda bola úspešne odstavená."
+            },
+            "target": {}
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_06",
+    "alias": "TEST-06 (INC-06 / RULE-06): Odstavenie ventilu vody bez overenia stavu",
+    "description": "Testovacia konfigurácia pre INC-06 (RULE-06): volanie switch.turn_off na entitu v stave unavailable bez overenia dostupnosti či výsledného stavu odošle falošnú potvrdzujúcu správu.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "time",
+        "at": "21:00:00"
+      }
+    ],
+    "action": [
+      {
+        "action": "switch.turn_off",
+        "target": {
+          "entity_id": "switch.hlavny_ventil_vody"
+        }
+      },
+      {
+        "action": "notify.persistent_notification",
+        "data": {
+          "title": "Voda uzavretá",
+          "message": "Voda bola úspešne odstavená."
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMB9ANK0GW66YMA46720DB",
+    "parent_id": "01M9JMB9AM29KBX9FVZHHTYXZQ",
+    "user_id": null
+  }
+}

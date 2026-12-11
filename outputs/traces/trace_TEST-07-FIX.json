@@ -1,0 +1,149 @@
+{
+  "last_step": "action/0",
+  "run_id": "4ec6aafc79eee2eb824c68d8d406fab8",
+  "state": "stopped",
+  "script_execution": "aborted",
+  "timestamp": {
+    "start": "2026-12-11T13:23:34.520713+00:00",
+    "finish": "2026-12-11T13:23:39.526604+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_07_fix",
+  "trigger": "state of input_button.start_ev_boost",
+  "trace": {
+    "trigger/0": [
+      {
+        "path": "trigger/0",
+        "timestamp": "2026-12-11T13:23:34.521305+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_07_fix_inc_07_rule_03_doplneny_nadradeny_timeout_a_continue_on_timeout_false",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_07_fix",
+              "last_triggered": "2026-12-11T13:00:04.567070+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-07-FIX (INC-07 / RULE-03): Doplneny nadradeny timeout a continue_on_timeout false"
+            },
+            "last_changed": "2026-12-11T13:23:32.951090+00:00",
+            "last_reported": "2026-12-11T13:23:32.951090+00:00",
+            "last_updated": "2026-12-11T13:23:32.951090+00:00",
+            "context": {
+              "id": "01M9JMBWYPH6DTBHYY0G90K5S9",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "id": "0",
+            "idx": "0",
+            "alias": null,
+            "platform": "state",
+            "entity_id": "input_button.start_ev_boost",
+            "from_state": {
+              "entity_id": "input_button.start_ev_boost",
+              "state": "2026-12-11T13:23:31.814114+00:00",
+              "attributes": {
+                "editable": false
+              },
+              "last_changed": "2026-12-11T13:23:31.814192+00:00",
+              "last_reported": "2026-12-11T13:23:31.814192+00:00",
+              "last_updated": "2026-12-11T13:23:31.814192+00:00",
+              "context": {
+                "id": "01M9JMBVV5G5XKHXD45KAW5H7S",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "to_state": {
+              "entity_id": "input_button.start_ev_boost",
+              "state": "2026-12-11T13:23:34.520443+00:00",
+              "attributes": {
+                "editable": false
+              },
+              "last_changed": "2026-12-11T13:23:34.520508+00:00",
+              "last_reported": "2026-12-11T13:23:34.520508+00:00",
+              "last_updated": "2026-12-11T13:23:34.520508+00:00",
+              "context": {
+                "id": "01M9JMBYFQP4F5AD4XN79AGPBH",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "for": null,
+            "attribute": null,
+            "description": "state of input_button.start_ev_boost"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:23:34.521671+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMBYFR42RP1Y4CA2PF3PRR",
+            "parent_id": "01M9JMBYFQP4F5AD4XN79AGPBH",
+            "user_id": null
+          },
+          "wait": {
+            "remaining": 0.0,
+            "completed": false,
+            "trigger": null
+          }
+        },
+        "error": "TimeoutError",
+        "result": {
+          "wait": {
+            "remaining": 0.0,
+            "completed": false,
+            "trigger": null
+          },
+          "timeout": true
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_07_fix",
+    "alias": "TEST-07-FIX (INC-07 / RULE-03): Doplneny nadradeny timeout a continue_on_timeout false",
+    "description": "Oprava INC-07 (RULE-03): definovanie nadradeného timeoutu na úrovni wait_for_trigger (v produkcii 00:15:00, skrátené na 5s pre automatizovaný beh) zaručí konečnosť a uvoľnenie zámku.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "input_button.start_ev_boost"
+      }
+    ],
+    "action": [
+      {
+        "wait_for_trigger": [
+          {
+            "trigger": "template",
+            "value_template": "{{ is_state('sensor.nabijacka_ev_status', 'Boosting') }}",
+            "for": {
+              "seconds": 2
+            }
+          }
+        ],
+        "timeout": "00:00:05",
+        "continue_on_timeout": false
+      },
+      {
+        "action": "notify.persistent_notification",
+        "data": {
+          "title": "Boosting overený",
+          "message": "Nabíjačka je v režime Boosting aspoň 5 minút."
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMBYFR42RP1Y4CA2PF3PRR",
+    "parent_id": "01M9JMBYFQP4F5AD4XN79AGPBH",
+    "user_id": null
+  }
+}

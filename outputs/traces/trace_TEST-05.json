@@ -1,0 +1,206 @@
+{
+  "last_step": "action/1/0",
+  "run_id": "a4e397fbf2d52de1ca5b358ae91645b5",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:22:57.374298+00:00",
+    "finish": "2026-12-11T13:23:02.379262+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_05",
+  "trigger": "state of binary_sensor.pohyb_chodba",
+  "trace": {
+    "trigger/0": [
+      {
+        "path": "trigger/0",
+        "timestamp": "2026-12-11T13:22:57.374371+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_05_inc_05_rule_04_wait_for_trigger_bez_continue_on_timeout_false",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_05",
+              "last_triggered": "2026-12-11T12:59:21.269759+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-05 (INC-05 / RULE-04): wait_for_trigger bez continue_on_timeout false"
+            },
+            "last_changed": "2026-12-11T13:22:55.784477+00:00",
+            "last_reported": "2026-12-11T13:22:55.784477+00:00",
+            "last_updated": "2026-12-11T13:22:55.784477+00:00",
+            "context": {
+              "id": "01M9JMARN74HJDSESGBDCQ5Z82",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "id": "0",
+            "idx": "0",
+            "alias": null,
+            "platform": "state",
+            "entity_id": "binary_sensor.pohyb_chodba",
+            "from_state": {
+              "entity_id": "binary_sensor.pohyb_chodba",
+              "state": "off",
+              "attributes": {
+                "device_class": "motion",
+                "friendly_name": "pohyb chodba"
+              },
+              "last_changed": "2026-12-11T13:22:56.368651+00:00",
+              "last_reported": "2026-12-11T13:22:56.368651+00:00",
+              "last_updated": "2026-12-11T13:22:56.368651+00:00",
+              "context": {
+                "id": "01M9JMAS7F4NQ9Q9X6EG8QMHMC",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "to_state": {
+              "entity_id": "binary_sensor.pohyb_chodba",
+              "state": "on",
+              "attributes": {
+                "device_class": "motion",
+                "friendly_name": "pohyb chodba"
+              },
+              "last_changed": "2026-12-11T13:22:57.374059+00:00",
+              "last_reported": "2026-12-11T13:22:57.374059+00:00",
+              "last_updated": "2026-12-11T13:22:57.374059+00:00",
+              "context": {
+                "id": "01M9JMAT6XYH4M6E4M8JXWECCJ",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "for": null,
+            "attribute": null,
+            "description": "state of binary_sensor.pohyb_chodba"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:22:57.374611+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMAT6YTS1ACE3HGG19RMVG",
+            "parent_id": "01M9JMAT6XYH4M6E4M8JXWECCJ",
+            "user_id": null
+          },
+          "wait": {
+            "remaining": 0.0,
+            "completed": false,
+            "trigger": null
+          }
+        },
+        "result": {
+          "wait": {
+            "remaining": 0.0,
+            "completed": false,
+            "trigger": null
+          }
+        }
+      }
+    ],
+    "action/1": [
+      {
+        "path": "action/1",
+        "timestamp": "2026-12-11T13:23:02.376234+00:00",
+        "result": {
+          "params": {
+            "domain": "light",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "light.chodba_plny_jas"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/1/0": [
+      {
+        "path": "action/1/0",
+        "timestamp": "2026-12-11T13:23:02.377814+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "light.chodba_plny_jas",
+            "state": "on",
+            "attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": "onoff",
+              "friendly_name": "chodba plny jas",
+              "supported_features": 0
+            },
+            "last_changed": "2026-12-11T13:23:02.378701+00:00",
+            "last_reported": "2026-12-11T13:23:02.378701+00:00",
+            "last_updated": "2026-12-11T13:23:02.378701+00:00",
+            "context": {
+              "id": "01M9JMAT6YTS1ACE3HGG19RMVG",
+              "parent_id": "01M9JMAT6XYH4M6E4M8JXWECCJ",
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.chodba_plny_jas_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_05",
+    "alias": "TEST-05 (INC-05 / RULE-04): wait_for_trigger bez continue_on_timeout false",
+    "description": "Testovacia konfigurácia pre INC-05 (RULE-04): po vypršaní timeoutu čakania na koniec nočného režimu skript implicitne pokračuje (continue_on_timeout: true) na zapnutie plného jasu.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "binary_sensor.pohyb_chodba",
+        "to": "on"
+      }
+    ],
+    "action": [
+      {
+        "wait_for_trigger": [
+          {
+            "platform": "state",
+            "entity_id": "input_boolean.nocny_rezim",
+            "to": "off"
+          }
+        ],
+        "timeout": "00:00:05"
+      },
+      {
+        "action": "light.turn_on",
+        "target": {
+          "entity_id": "light.chodba_plny_jas"
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMAT6YTS1ACE3HGG19RMVG",
+    "parent_id": "01M9JMAT6XYH4M6E4M8JXWECCJ",
+    "user_id": null
+  }
+}

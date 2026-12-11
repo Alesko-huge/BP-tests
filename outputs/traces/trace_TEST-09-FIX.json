@@ -1,0 +1,279 @@
+{
+  "last_step": "action/0/choose/2/sequence/0/0",
+  "run_id": "7347095aebbd3b194a25b5665dafe8bb",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:24:28.001846+00:00",
+    "finish": "2026-12-11T13:24:28.004878+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_09_fix",
+  "trigger": "event 'timer.finished'",
+  "trace": {
+    "trigger/2": [
+      {
+        "path": "trigger/2",
+        "timestamp": "2026-12-11T13:24:28.002059+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_09_fix_inc_09_rule_08_perzistentny_timer_helper_restore_true",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_09_fix",
+              "last_triggered": "2026-12-11T13:24:20.213293+00:00",
+              "mode": "restart",
+              "current": 0,
+              "friendly_name": "TEST-09-FIX (INC-09 / RULE-08): Perzistentny timer helper (restore true)"
+            },
+            "last_changed": "2026-12-11T13:24:21.313701+00:00",
+            "last_reported": "2026-12-11T13:24:21.313701+00:00",
+            "last_updated": "2026-12-11T13:24:21.313701+00:00",
+            "context": {
+              "id": "01M9JMDC61PT6TVE4557JJCA2X",
+              "parent_id": null,
+              "user_id": null
+            }
+          },
+          "trigger": {
+            "id": "timer_done",
+            "idx": "2",
+            "alias": null,
+            "platform": "event",
+            "event": {
+              "event_type": "timer.finished",
+              "data": {
+                "entity_id": "timer.sledovany_senzor_timer",
+                "finished_at": "2026-12-11T13:24:28+00:00"
+              },
+              "origin": "LOCAL",
+              "time_fired": "2026-12-11T13:24:28.001692+00:00",
+              "context": {
+                "id": "01M9JMDJQ1DCZDA0D2Q2WQQE84",
+                "parent_id": null,
+                "user_id": null
+              }
+            },
+            "description": "event 'timer.finished'"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:24:28.002371+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMDJQ16ZRR46AHCM3B58RY",
+            "parent_id": "01M9JMDJQ1DCZDA0D2Q2WQQE84",
+            "user_id": null
+          }
+        },
+        "result": {
+          "choice": 2
+        }
+      }
+    ],
+    "action/0/choose/0": [
+      {
+        "path": "action/0/choose/0",
+        "timestamp": "2026-12-11T13:24:28.002597+00:00",
+        "result": {
+          "result": false
+        }
+      }
+    ],
+    "action/0/choose/0/conditions/0": [
+      {
+        "path": "action/0/choose/0/conditions/0",
+        "timestamp": "2026-12-11T13:24:28.002632+00:00",
+        "result": {
+          "result": false
+        }
+      }
+    ],
+    "action/0/choose/1": [
+      {
+        "path": "action/0/choose/1",
+        "timestamp": "2026-12-11T13:24:28.002681+00:00",
+        "result": {
+          "result": false
+        }
+      }
+    ],
+    "action/0/choose/1/conditions/0": [
+      {
+        "path": "action/0/choose/1/conditions/0",
+        "timestamp": "2026-12-11T13:24:28.002697+00:00",
+        "result": {
+          "result": false
+        }
+      }
+    ],
+    "action/0/choose/2": [
+      {
+        "path": "action/0/choose/2",
+        "timestamp": "2026-12-11T13:24:28.003058+00:00",
+        "result": {
+          "result": true
+        }
+      }
+    ],
+    "action/0/choose/2/conditions/0": [
+      {
+        "path": "action/0/choose/2/conditions/0",
+        "timestamp": "2026-12-11T13:24:28.003151+00:00",
+        "result": {
+          "result": true
+        }
+      }
+    ],
+    "action/0/choose/2/sequence/0": [
+      {
+        "path": "action/0/choose/2/sequence/0",
+        "timestamp": "2026-12-11T13:24:28.003370+00:00",
+        "result": {
+          "params": {
+            "domain": "switch",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "switch.akcny_clen"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/0/choose/2/sequence/0/0": [
+      {
+        "path": "action/0/choose/2/sequence/0/0",
+        "timestamp": "2026-12-11T13:24:28.003900+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "switch.akcny_clen",
+            "state": "on",
+            "attributes": {
+              "friendly_name": "akcny clen"
+            },
+            "last_changed": "2026-12-11T13:24:28.004479+00:00",
+            "last_reported": "2026-12-11T13:24:28.004479+00:00",
+            "last_updated": "2026-12-11T13:24:28.004479+00:00",
+            "context": {
+              "id": "01M9JMDJQ16ZRR46AHCM3B58RY",
+              "parent_id": "01M9JMDJQ1DCZDA0D2Q2WQQE84",
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.akcny_clen_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_09_fix",
+    "alias": "TEST-09-FIX (INC-09 / RULE-08): Perzistentny timer helper (restore true)",
+    "description": "Oprava INC-09 (RULE-08): nahradenie neperzistentného for: pomocníkom timer.sledovany_senzor_timer (restore: true), ktorý prežije reload konfigurácie. [reload:13:24:21.249868]",
+    "mode": "restart",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "binary_sensor.sledovany_senzor",
+        "to": "on",
+        "id": "sensor_on"
+      },
+      {
+        "platform": "state",
+        "entity_id": "binary_sensor.sledovany_senzor",
+        "to": "off",
+        "id": "sensor_off"
+      },
+      {
+        "platform": "event",
+        "event_type": "timer.finished",
+        "event_data": {
+          "entity_id": "timer.sledovany_senzor_timer"
+        },
+        "id": "timer_done"
+      }
+    ],
+    "action": [
+      {
+        "choose": [
+          {
+            "conditions": [
+              {
+                "condition": "trigger",
+                "id": "sensor_on"
+              }
+            ],
+            "sequence": [
+              {
+                "action": "timer.start",
+                "target": {
+                  "entity_id": "timer.sledovany_senzor_timer"
+                },
+                "data": {
+                  "duration": "00:00:08"
+                }
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "condition": "trigger",
+                "id": "sensor_off"
+              }
+            ],
+            "sequence": [
+              {
+                "action": "timer.cancel",
+                "target": {
+                  "entity_id": "timer.sledovany_senzor_timer"
+                }
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "condition": "trigger",
+                "id": "timer_done"
+              }
+            ],
+            "sequence": [
+              {
+                "action": "switch.turn_on",
+                "target": {
+                  "entity_id": "switch.akcny_clen"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMDJQ16ZRR46AHCM3B58RY",
+    "parent_id": "01M9JMDJQ1DCZDA0D2Q2WQQE84",
+    "user_id": null
+  }
+}

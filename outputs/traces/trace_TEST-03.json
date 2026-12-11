@@ -1,0 +1,199 @@
+{
+  "last_step": "action/1",
+  "run_id": "e8248380f423c7ff88db51a489ab1a4d",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:22:36.714499+00:00",
+    "finish": "2026-12-11T13:22:36.716210+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_03",
+  "trigger": "numeric state of sensor.fve_prebytok",
+  "trace": {
+    "trigger/0": [
+      {
+        "path": "trigger/0",
+        "timestamp": "2026-12-11T13:22:36.714535+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_03_inc_03_rule_06_spustenie_nabijania_z_fve_bez_spatnej_vazby",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_03",
+              "last_triggered": "2026-12-11T12:59:00.664938+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-03 (INC-03 / RULE-06): Spustenie nabijania z FVE bez spatnej vazby"
+            },
+            "last_changed": "2026-12-11T13:22:35.596885+00:00",
+            "last_reported": "2026-12-11T13:22:35.596885+00:00",
+            "last_updated": "2026-12-11T13:22:35.596885+00:00",
+            "context": {
+              "id": "01M9JMA4YBQY87ZYJ8YXJETPAN",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "id": "0",
+            "idx": "0",
+            "alias": null,
+            "platform": "numeric_state",
+            "entity_id": "sensor.fve_prebytok",
+            "below": null,
+            "above": 1500.0,
+            "from_state": {
+              "entity_id": "sensor.fve_prebytok",
+              "state": "1400.0",
+              "attributes": {
+                "unit_of_measurement": "W",
+                "friendly_name": "fve prebytok"
+              },
+              "last_changed": "2026-12-11T13:22:36.204973+00:00",
+              "last_reported": "2026-12-11T13:22:36.204973+00:00",
+              "last_updated": "2026-12-11T13:22:36.204973+00:00",
+              "context": {
+                "id": "01M9JMA5H9WMGV8RAAPTSYQ9ER",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "to_state": {
+              "entity_id": "sensor.fve_prebytok",
+              "state": "2000.0",
+              "attributes": {
+                "unit_of_measurement": "W",
+                "friendly_name": "fve prebytok"
+              },
+              "last_changed": "2026-12-11T13:22:36.714278+00:00",
+              "last_reported": "2026-12-11T13:22:36.714278+00:00",
+              "last_updated": "2026-12-11T13:22:36.714278+00:00",
+              "context": {
+                "id": "01M9JMA619WKZX2010W3BA0EDT",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "for": null,
+            "description": "numeric state of sensor.fve_prebytok"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:22:36.714817+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMA61AT85C8NYFA3PDV86K",
+            "parent_id": "01M9JMA619WKZX2010W3BA0EDT",
+            "user_id": null
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "switch",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "switch.wallbox_charge"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/0/0": [
+      {
+        "path": "action/0/0",
+        "timestamp": "2026-12-11T13:22:36.715298+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "switch.wallbox_charge",
+            "state": "on",
+            "attributes": {
+              "friendly_name": "wallbox charge"
+            },
+            "last_changed": "2026-12-10T15:54:16.103147+00:00",
+            "last_reported": "2026-12-10T15:54:18.840425+00:00",
+            "last_updated": "2026-12-10T15:54:16.103147+00:00",
+            "context": {
+              "id": "01M9GAK5578QQ9JCHBZ42A7GC5",
+              "parent_id": null,
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.wallbox_charge_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/1": [
+      {
+        "path": "action/1",
+        "timestamp": "2026-12-11T13:22:36.715733+00:00",
+        "result": {
+          "params": {
+            "domain": "notify",
+            "service": "persistent_notification",
+            "service_data": {
+              "title": "Nabíjanie spustené",
+              "message": "Nabíjanie spustené z prebytku FVE"
+            },
+            "target": {}
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_03",
+    "alias": "TEST-03 (INC-03 / RULE-06): Spustenie nabijania z FVE bez spatnej vazby",
+    "description": "Testovacia konfigurácia pre INC-03 (RULE-06): príkaz switch.turn_on na wallbox odoslaný metódou fire-and-forget bez overenia reálneho nabíjacieho výkonu (notify.notify nahradené za notify.persistent_notification pre test v kontajneri).",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "numeric_state",
+        "entity_id": "sensor.fve_prebytok",
+        "above": 1500
+      }
+    ],
+    "action": [
+      {
+        "action": "switch.turn_on",
+        "target": {
+          "entity_id": "switch.wallbox_charge"
+        }
+      },
+      {
+        "action": "notify.persistent_notification",
+        "data": {
+          "title": "Nabíjanie spustené",
+          "message": "Nabíjanie spustené z prebytku FVE"
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMA61AT85C8NYFA3PDV86K",
+    "parent_id": "01M9JMA619WKZX2010W3BA0EDT",
+    "user_id": null
+  }
+}

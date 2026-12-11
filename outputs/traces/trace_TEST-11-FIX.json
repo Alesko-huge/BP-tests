@@ -1,0 +1,245 @@
+{
+  "last_step": "action/0/choose/1/sequence/0/0",
+  "run_id": "aac4d8e6505070ff69856a9100a5b01e",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:25:03.002382+00:00",
+    "finish": "2026-12-11T13:25:03.007227+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_11_fix",
+  "trigger": "event 'timer.finished'",
+  "trace": {
+    "trigger/1": [
+      {
+        "path": "trigger/1",
+        "timestamp": "2026-12-11T13:25:03.003118+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_11_fix_dokumentacia_ha_rule_01_nahrada_delay_za_perzistentny_timer",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_11_fix",
+              "last_triggered": "2026-12-11T13:24:55.372313+00:00",
+              "mode": "restart",
+              "current": 0,
+              "friendly_name": "TEST-11-FIX (Dokumentacia HA / RULE-01): Nahrada delay za perzistentny timer"
+            },
+            "last_changed": "2026-12-11T13:24:56.492881+00:00",
+            "last_reported": "2026-12-11T13:24:56.492881+00:00",
+            "last_updated": "2026-12-11T13:24:56.492881+00:00",
+            "context": {
+              "id": "01M9JMEEHCQBGST96S32SKPXTP",
+              "parent_id": null,
+              "user_id": null
+            }
+          },
+          "trigger": {
+            "id": "timer_done",
+            "idx": "1",
+            "alias": null,
+            "platform": "event",
+            "event": {
+              "event_type": "timer.finished",
+              "data": {
+                "entity_id": "timer.electric_heater_timer",
+                "finished_at": "2026-12-11T13:25:03+00:00"
+              },
+              "origin": "LOCAL",
+              "time_fired": "2026-12-11T13:25:03.002109+00:00",
+              "context": {
+                "id": "01M9JMEMWT3WHCM19Y3XS98S2A",
+                "parent_id": null,
+                "user_id": null
+              }
+            },
+            "description": "event 'timer.finished'"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:25:03.003677+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMEMWTH9FT7TA8G7N1Z0A7",
+            "parent_id": "01M9JMEMWT3WHCM19Y3XS98S2A",
+            "user_id": null
+          }
+        },
+        "result": {
+          "choice": 1
+        }
+      }
+    ],
+    "action/0/choose/0": [
+      {
+        "path": "action/0/choose/0",
+        "timestamp": "2026-12-11T13:25:03.004053+00:00",
+        "result": {
+          "result": false
+        }
+      }
+    ],
+    "action/0/choose/0/conditions/0": [
+      {
+        "path": "action/0/choose/0/conditions/0",
+        "timestamp": "2026-12-11T13:25:03.004114+00:00",
+        "result": {
+          "result": false
+        }
+      }
+    ],
+    "action/0/choose/1": [
+      {
+        "path": "action/0/choose/1",
+        "timestamp": "2026-12-11T13:25:03.004179+00:00",
+        "result": {
+          "result": true
+        }
+      }
+    ],
+    "action/0/choose/1/conditions/0": [
+      {
+        "path": "action/0/choose/1/conditions/0",
+        "timestamp": "2026-12-11T13:25:03.004204+00:00",
+        "result": {
+          "result": true
+        }
+      }
+    ],
+    "action/0/choose/1/sequence/0": [
+      {
+        "path": "action/0/choose/1/sequence/0",
+        "timestamp": "2026-12-11T13:25:03.004384+00:00",
+        "result": {
+          "params": {
+            "domain": "switch",
+            "service": "turn_off",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "switch.electric_heater"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/0/choose/1/sequence/0/0": [
+      {
+        "path": "action/0/choose/1/sequence/0/0",
+        "timestamp": "2026-12-11T13:25:03.005378+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "switch.electric_heater",
+            "state": "off",
+            "attributes": {
+              "friendly_name": "Electric Heater"
+            },
+            "last_changed": "2026-12-11T13:25:03.006465+00:00",
+            "last_reported": "2026-12-11T13:25:03.006465+00:00",
+            "last_updated": "2026-12-11T13:25:03.006465+00:00",
+            "context": {
+              "id": "01M9JMEMWTH9FT7TA8G7N1Z0A7",
+              "parent_id": "01M9JMEMWT3WHCM19Y3XS98S2A",
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_off",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.electric_heater_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_11_fix",
+    "alias": "TEST-11-FIX (Dokumentacia HA / RULE-01): Nahrada delay za perzistentny timer",
+    "description": "Oprava pre RULE-01: náhrada blokujúceho delay: '02:00:00' perzistentným pomocníkom timer.electric_heater_timer (restore: true), ktorý prežije reload a záťaž spoľahlivo vypne. [reload:13:24:56.434945]",
+    "mode": "restart",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "input_boolean.start_electric_heater",
+        "to": "on",
+        "id": "heater_on"
+      },
+      {
+        "platform": "event",
+        "event_type": "timer.finished",
+        "event_data": {
+          "entity_id": "timer.electric_heater_timer"
+        },
+        "id": "timer_done"
+      }
+    ],
+    "action": [
+      {
+        "choose": [
+          {
+            "conditions": [
+              {
+                "condition": "trigger",
+                "id": "heater_on"
+              }
+            ],
+            "sequence": [
+              {
+                "action": "switch.turn_on",
+                "target": {
+                  "entity_id": "switch.electric_heater"
+                }
+              },
+              {
+                "action": "timer.start",
+                "target": {
+                  "entity_id": "timer.electric_heater_timer"
+                },
+                "data": {
+                  "duration": "00:00:08"
+                }
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "condition": "trigger",
+                "id": "timer_done"
+              }
+            ],
+            "sequence": [
+              {
+                "action": "switch.turn_off",
+                "target": {
+                  "entity_id": "switch.electric_heater"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMEMWTH9FT7TA8G7N1Z0A7",
+    "parent_id": "01M9JMEMWT3WHCM19Y3XS98S2A",
+    "user_id": null
+  }
+}

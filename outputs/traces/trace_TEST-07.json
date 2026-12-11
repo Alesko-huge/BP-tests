@@ -1,0 +1,264 @@
+{
+  "first_stuck_trace": {
+    "last_step": "action/0",
+    "run_id": "5a95151eec1f586fe8eacf01f336475f",
+    "state": "running",
+    "script_execution": null,
+    "timestamp": {
+      "start": "2026-12-11T13:23:28.776726+00:00",
+      "finish": null
+    },
+    "domain": "automation",
+    "item_id": "test_inc_07",
+    "trigger": "state of input_button.start_ev_boost",
+    "trace": {
+      "trigger/0": [
+        {
+          "path": "trigger/0",
+          "timestamp": "2026-12-11T13:23:28.777472+00:00",
+          "changed_variables": {
+            "this": {
+              "entity_id": "automation.test_07_inc_07_rule_03_wait_for_trigger_so_sablonou_for_5_min_bez_timeout",
+              "state": "on",
+              "attributes": {
+                "id": "test_inc_07",
+                "last_triggered": "2026-12-11T12:59:52.384932+00:00",
+                "mode": "single",
+                "current": 0,
+                "friendly_name": "TEST-07 (INC-07 / RULE-03): wait_for_trigger so sablonou (for 5 min) bez timeout"
+              },
+              "last_changed": "2026-12-11T13:23:27.221514+00:00",
+              "last_reported": "2026-12-11T13:23:27.221514+00:00",
+              "last_updated": "2026-12-11T13:23:27.221514+00:00",
+              "context": {
+                "id": "01M9JMBQBM66R2YYNX243N511R",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "trigger": {
+              "id": "0",
+              "idx": "0",
+              "alias": null,
+              "platform": "state",
+              "entity_id": "input_button.start_ev_boost",
+              "from_state": {
+                "entity_id": "input_button.start_ev_boost",
+                "state": "2026-12-11T13:00:04.566677+00:00",
+                "attributes": {
+                  "editable": false
+                },
+                "last_changed": "2026-12-11T13:00:04.566734+00:00",
+                "last_reported": "2026-12-11T13:00:04.566734+00:00",
+                "last_updated": "2026-12-11T13:00:04.566734+00:00",
+                "context": {
+                  "id": "01M9JK0XJP8GE41Z72ERMVCXW1",
+                  "parent_id": null,
+                  "user_id": "8858b89606ac4230a6ee7ade709efa44"
+                }
+              },
+              "to_state": {
+                "entity_id": "input_button.start_ev_boost",
+                "state": "2026-12-11T13:23:28.775406+00:00",
+                "attributes": {
+                  "editable": false
+                },
+                "last_changed": "2026-12-11T13:23:28.776355+00:00",
+                "last_reported": "2026-12-11T13:23:28.776355+00:00",
+                "last_updated": "2026-12-11T13:23:28.776355+00:00",
+                "context": {
+                  "id": "01M9JMBRW56Z09FACP4Z7W67ZQ",
+                  "parent_id": null,
+                  "user_id": "8858b89606ac4230a6ee7ade709efa44"
+                }
+              },
+              "for": null,
+              "attribute": null,
+              "description": "state of input_button.start_ev_boost"
+            }
+          }
+        }
+      ],
+      "action/0": [
+        {
+          "path": "action/0",
+          "timestamp": "2026-12-11T13:23:28.777759+00:00",
+          "changed_variables": {
+            "context": {
+              "id": "01M9JMBRW8GAY9JDCQD8FS3094",
+              "parent_id": "01M9JMBRW56Z09FACP4Z7W67ZQ",
+              "user_id": null
+            }
+          },
+          "result": {
+            "wait": {
+              "remaining": null,
+              "completed": false,
+              "trigger": null
+            }
+          }
+        }
+      ]
+    },
+    "config": {
+      "id": "test_inc_07",
+      "alias": "TEST-07 (INC-07 / RULE-03): wait_for_trigger so sablonou (for 5 min) bez timeout",
+      "description": "Testovacia konfigurácia pre INC-07 (RULE-03): for: minutes: 5 je vnútri šablóny, chýba nadradený timeout na úrovni wait_for_trigger; proces uviazne v current: 1 (trigger na 08:00:00 zo zdroja simulovaný cez input_button.start_ev_boost).",
+      "mode": "single",
+      "trigger": [
+        {
+          "platform": "state",
+          "entity_id": "input_button.start_ev_boost"
+        }
+      ],
+      "action": [
+        {
+          "wait_for_trigger": [
+            {
+              "trigger": "template",
+              "value_template": "{{ is_state('sensor.nabijacka_ev_status', 'Boosting') }}",
+              "for": {
+                "seconds": 5
+              }
+            }
+          ],
+          "continue_on_timeout": false
+        },
+        {
+          "action": "notify.persistent_notification",
+          "data": {
+            "title": "Boosting overený",
+            "message": "Nabíjačka je v režime Boosting aspoň 5 minút."
+          }
+        }
+      ]
+    },
+    "blueprint_inputs": null,
+    "context": {
+      "id": "01M9JMBRW8GAY9JDCQD8FS3094",
+      "parent_id": "01M9JMBRW56Z09FACP4Z7W67ZQ",
+      "user_id": null
+    }
+  },
+  "second_rejected_trace": {
+    "last_step": "trigger/0",
+    "run_id": "b727ed5a186fbce5a858e8c943370051",
+    "state": "stopped",
+    "script_execution": "failed_single",
+    "timestamp": {
+      "start": "2026-12-11T13:23:31.814356+00:00",
+      "finish": "2026-12-11T13:23:31.815037+00:00"
+    },
+    "domain": "automation",
+    "item_id": "test_inc_07",
+    "trigger": "state of input_button.start_ev_boost",
+    "trace": {
+      "trigger/0": [
+        {
+          "path": "trigger/0",
+          "timestamp": "2026-12-11T13:23:31.814636+00:00",
+          "changed_variables": {
+            "this": {
+              "entity_id": "automation.test_07_inc_07_rule_03_wait_for_trigger_so_sablonou_for_5_min_bez_timeout",
+              "state": "on",
+              "attributes": {
+                "id": "test_inc_07",
+                "last_triggered": "2026-12-11T13:23:28.777608+00:00",
+                "mode": "single",
+                "current": 1,
+                "friendly_name": "TEST-07 (INC-07 / RULE-03): wait_for_trigger so sablonou (for 5 min) bez timeout"
+              },
+              "last_changed": "2026-12-11T13:23:27.221514+00:00",
+              "last_reported": "2026-12-11T13:23:28.779409+00:00",
+              "last_updated": "2026-12-11T13:23:28.777654+00:00",
+              "context": {
+                "id": "01M9JMBRW8GAY9JDCQD8FS3094",
+                "parent_id": "01M9JMBRW56Z09FACP4Z7W67ZQ",
+                "user_id": null
+              }
+            },
+            "trigger": {
+              "id": "0",
+              "idx": "0",
+              "alias": null,
+              "platform": "state",
+              "entity_id": "input_button.start_ev_boost",
+              "from_state": {
+                "entity_id": "input_button.start_ev_boost",
+                "state": "2026-12-11T13:23:28.775406+00:00",
+                "attributes": {
+                  "editable": false
+                },
+                "last_changed": "2026-12-11T13:23:28.776355+00:00",
+                "last_reported": "2026-12-11T13:23:28.776355+00:00",
+                "last_updated": "2026-12-11T13:23:28.776355+00:00",
+                "context": {
+                  "id": "01M9JMBRW56Z09FACP4Z7W67ZQ",
+                  "parent_id": null,
+                  "user_id": "8858b89606ac4230a6ee7ade709efa44"
+                }
+              },
+              "to_state": {
+                "entity_id": "input_button.start_ev_boost",
+                "state": "2026-12-11T13:23:31.814114+00:00",
+                "attributes": {
+                  "editable": false
+                },
+                "last_changed": "2026-12-11T13:23:31.814192+00:00",
+                "last_reported": "2026-12-11T13:23:31.814192+00:00",
+                "last_updated": "2026-12-11T13:23:31.814192+00:00",
+                "context": {
+                  "id": "01M9JMBVV5G5XKHXD45KAW5H7S",
+                  "parent_id": null,
+                  "user_id": "8858b89606ac4230a6ee7ade709efa44"
+                }
+              },
+              "for": null,
+              "attribute": null,
+              "description": "state of input_button.start_ev_boost"
+            }
+          }
+        }
+      ]
+    },
+    "config": {
+      "id": "test_inc_07",
+      "alias": "TEST-07 (INC-07 / RULE-03): wait_for_trigger so sablonou (for 5 min) bez timeout",
+      "description": "Testovacia konfigurácia pre INC-07 (RULE-03): for: minutes: 5 je vnútri šablóny, chýba nadradený timeout na úrovni wait_for_trigger; proces uviazne v current: 1 (trigger na 08:00:00 zo zdroja simulovaný cez input_button.start_ev_boost).",
+      "mode": "single",
+      "trigger": [
+        {
+          "platform": "state",
+          "entity_id": "input_button.start_ev_boost"
+        }
+      ],
+      "action": [
+        {
+          "wait_for_trigger": [
+            {
+              "trigger": "template",
+              "value_template": "{{ is_state('sensor.nabijacka_ev_status', 'Boosting') }}",
+              "for": {
+                "seconds": 5
+              }
+            }
+          ],
+          "continue_on_timeout": false
+        },
+        {
+          "action": "notify.persistent_notification",
+          "data": {
+            "title": "Boosting overený",
+            "message": "Nabíjačka je v režime Boosting aspoň 5 minút."
+          }
+        }
+      ]
+    },
+    "blueprint_inputs": null,
+    "context": {
+      "id": "01M9JMBVV6PH8DP76RKFHVWB2B",
+      "parent_id": "01M9JMBVV5G5XKHXD45KAW5H7S",
+      "user_id": null
+    }
+  }
+}

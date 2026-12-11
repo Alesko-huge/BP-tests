@@ -1,0 +1,211 @@
+{
+  "last_step": "action/0/choose/1/sequence/0",
+  "run_id": "b80552fb744d488149989d0b2248c342",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:22:33.007723+00:00",
+    "finish": "2026-12-11T13:22:33.017052+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_02_fix",
+  "trigger": "event 'timer.finished'",
+  "trace": {
+    "trigger/1": [
+      {
+        "path": "trigger/1",
+        "timestamp": "2026-12-11T13:22:33.009980+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_02_fix_inc_02_rule_08_perzistentny_timer_pre_vypnutie_klimatizacie",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_02_fix",
+              "last_triggered": "2026-12-11T13:22:25.291000+00:00",
+              "mode": "restart",
+              "current": 0,
+              "friendly_name": "TEST-02-FIX (INC-02 / RULE-08): Perzistentny timer pre vypnutie klimatizacie"
+            },
+            "last_changed": "2026-12-11T13:22:26.423283+00:00",
+            "last_reported": "2026-12-11T13:22:26.423283+00:00",
+            "last_updated": "2026-12-11T13:22:26.423283+00:00",
+            "context": {
+              "id": "01M9JM9VZQKJTT17TB1SCY8Q75",
+              "parent_id": null,
+              "user_id": null
+            }
+          },
+          "trigger": {
+            "id": "timer_done",
+            "idx": "1",
+            "alias": null,
+            "platform": "event",
+            "event": {
+              "event_type": "timer.finished",
+              "data": {
+                "entity_id": "timer.kancelaria_ac_timer",
+                "finished_at": "2026-12-11T13:22:33+00:00"
+              },
+              "origin": "LOCAL",
+              "time_fired": "2026-12-11T13:22:33.003428+00:00",
+              "context": {
+                "id": "01M9JMA2DB24NDRQZ2EMTEJ3B4",
+                "parent_id": null,
+                "user_id": null
+              }
+            },
+            "description": "event 'timer.finished'"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:22:33.010731+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMA2DFGTHDKTA6627DQPH7",
+            "parent_id": "01M9JMA2DB24NDRQZ2EMTEJ3B4",
+            "user_id": null
+          }
+        },
+        "result": {
+          "choice": 1
+        }
+      }
+    ],
+    "action/0/choose/0": [
+      {
+        "path": "action/0/choose/0",
+        "timestamp": "2026-12-11T13:22:33.011484+00:00",
+        "result": {
+          "result": false
+        }
+      }
+    ],
+    "action/0/choose/0/conditions/0": [
+      {
+        "path": "action/0/choose/0/conditions/0",
+        "timestamp": "2026-12-11T13:22:33.011583+00:00",
+        "result": {
+          "result": false
+        }
+      }
+    ],
+    "action/0/choose/1": [
+      {
+        "path": "action/0/choose/1",
+        "timestamp": "2026-12-11T13:22:33.011841+00:00",
+        "result": {
+          "result": true
+        }
+      }
+    ],
+    "action/0/choose/1/conditions/0": [
+      {
+        "path": "action/0/choose/1/conditions/0",
+        "timestamp": "2026-12-11T13:22:33.012088+00:00",
+        "result": {
+          "result": true
+        }
+      }
+    ],
+    "action/0/choose/1/sequence/0": [
+      {
+        "path": "action/0/choose/1/sequence/0",
+        "timestamp": "2026-12-11T13:22:33.012635+00:00",
+        "result": {
+          "params": {
+            "domain": "climate",
+            "service": "set_hvac_mode",
+            "service_data": {
+              "hvac_mode": "off",
+              "entity_id": [
+                "climate.kancelaria"
+              ]
+            },
+            "target": {
+              "entity_id": [
+                "climate.kancelaria"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_02_fix",
+    "alias": "TEST-02-FIX (INC-02 / RULE-08): Perzistentny timer pre vypnutie klimatizacie",
+    "description": "Oprava INC-02 (RULE-08): nahradenie neperzistentného for: na state triggeri pomocníkom timer.kancelaria_ac_timer (restore: true), ktorý prežije reload aj reštart HA. [reload:13:22:26.362810]",
+    "mode": "restart",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "climate.kancelaria",
+        "from": "off",
+        "id": "ac_on"
+      },
+      {
+        "platform": "event",
+        "event_type": "timer.finished",
+        "event_data": {
+          "entity_id": "timer.kancelaria_ac_timer"
+        },
+        "id": "timer_done"
+      }
+    ],
+    "action": [
+      {
+        "choose": [
+          {
+            "conditions": [
+              {
+                "condition": "trigger",
+                "id": "ac_on"
+              }
+            ],
+            "sequence": [
+              {
+                "action": "timer.start",
+                "target": {
+                  "entity_id": "timer.kancelaria_ac_timer"
+                },
+                "data": {
+                  "duration": "00:00:08"
+                }
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "condition": "trigger",
+                "id": "timer_done"
+              }
+            ],
+            "sequence": [
+              {
+                "action": "climate.set_hvac_mode",
+                "target": {
+                  "entity_id": "climate.kancelaria"
+                },
+                "data": {
+                  "hvac_mode": "off"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMA2DFGTHDKTA6627DQPH7",
+    "parent_id": "01M9JMA2DB24NDRQZ2EMTEJ3B4",
+    "user_id": null
+  }
+}

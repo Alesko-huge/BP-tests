@@ -1,0 +1,120 @@
+{
+  "last_step": "trigger/0",
+  "run_id": "1a02fc0de641a4123a5ad68d94e5abc1",
+  "state": "stopped",
+  "script_execution": "failed_single",
+  "timestamp": {
+    "start": "2026-12-11T13:21:50.228674+00:00",
+    "finish": "2026-12-11T13:21:50.236400+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_01",
+  "trigger": "state of binary_sensor.hallway_motion",
+  "trace": {
+    "trigger/0": [
+      {
+        "path": "trigger/0",
+        "timestamp": "2026-12-11T13:21:50.230377+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_01_inc_01_rule_02_pohyb_v_chodbe_so_single_mode_a_delay",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_01",
+              "last_triggered": "2026-12-11T13:21:47.200332+00:00",
+              "mode": "single",
+              "current": 1,
+              "friendly_name": "TEST-01 (INC-01 / RULE-02): Pohyb v chodbe so single mode a delay"
+            },
+            "last_changed": "2026-12-11T13:01:36.294962+00:00",
+            "last_reported": "2026-12-11T13:21:47.204731+00:00",
+            "last_updated": "2026-12-11T13:21:47.200391+00:00",
+            "context": {
+              "id": "01M9JM8NNZX14JV68PC6NF88JV",
+              "parent_id": "01M9JM8NNYASP5GRWQ82264W3A",
+              "user_id": null
+            }
+          },
+          "trigger": {
+            "id": "0",
+            "idx": "0",
+            "alias": null,
+            "platform": "state",
+            "entity_id": "binary_sensor.hallway_motion",
+            "from_state": {
+              "entity_id": "binary_sensor.hallway_motion",
+              "state": "off",
+              "attributes": {
+                "device_class": "motion",
+                "friendly_name": "Hallway Motion"
+              },
+              "last_changed": "2026-12-11T13:21:49.718381+00:00",
+              "last_reported": "2026-12-11T13:21:49.718381+00:00",
+              "last_updated": "2026-12-11T13:21:49.718381+00:00",
+              "context": {
+                "id": "01M9JM8R4JYG6VSP3EPNTYES8M",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "to_state": {
+              "entity_id": "binary_sensor.hallway_motion",
+              "state": "on",
+              "attributes": {
+                "device_class": "motion",
+                "friendly_name": "Hallway Motion"
+              },
+              "last_changed": "2026-12-11T13:21:50.227994+00:00",
+              "last_reported": "2026-12-11T13:21:50.227994+00:00",
+              "last_updated": "2026-12-11T13:21:50.227994+00:00",
+              "context": {
+                "id": "01M9JM8RMJWMPH24ZYBFGG21JR",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "for": null,
+            "attribute": null,
+            "description": "state of binary_sensor.hallway_motion"
+          }
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_01",
+    "alias": "TEST-01 (INC-01 / RULE-02): Pohyb v chodbe so single mode a delay",
+    "description": "Testovacia konfigurácia pre INC-01 (RULE-02): mode: single v kombinácii s pohybovým spúšťačom a blokujúcim delay (v zdroji 15 min, skrátené na 5s pre rýchlu laboratórnu ilustráciu) zahadzuje následné pohyby.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "binary_sensor.hallway_motion",
+        "to": "on"
+      }
+    ],
+    "action": [
+      {
+        "action": "light.turn_on",
+        "target": {
+          "entity_id": "light.hallway_light"
+        }
+      },
+      {
+        "delay": "00:00:05"
+      },
+      {
+        "action": "light.turn_off",
+        "target": {
+          "entity_id": "light.hallway_light"
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JM8RMM04A1YNYFPC4CM5J7",
+    "parent_id": "01M9JM8RMJWMPH24ZYBFGG21JR",
+    "user_id": null
+  }
+}

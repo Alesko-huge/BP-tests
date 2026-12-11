@@ -1,0 +1,257 @@
+{
+  "last_step": "action/2/0",
+  "run_id": "28d4cd903596c5902baa6fcb08b7ef34",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:21:58.116136+00:00",
+    "finish": "2026-12-11T13:22:03.129390+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_01_fix",
+  "trigger": "state of binary_sensor.hallway_motion",
+  "trace": {
+    "trigger/0": [
+      {
+        "path": "trigger/0",
+        "timestamp": "2026-12-11T13:21:58.116310+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_01_fix_inc_01_rule_02_pohyb_v_chodbe_s_mode_restart",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_01_fix",
+              "last_triggered": "2026-12-11T13:21:55.088334+00:00",
+              "mode": "restart",
+              "current": 1,
+              "friendly_name": "TEST-01-FIX (INC-01 / RULE-02): Pohyb v chodbe s mode restart"
+            },
+            "last_changed": "2026-12-11T13:21:53.363886+00:00",
+            "last_reported": "2026-12-11T13:21:55.089400+00:00",
+            "last_updated": "2026-12-11T13:21:55.088396+00:00",
+            "context": {
+              "id": "01M9JM8XCFNED01M5PVG9XD8SJ",
+              "parent_id": "01M9JM8XCEAX8MM68FJ7W46W82",
+              "user_id": null
+            }
+          },
+          "trigger": {
+            "id": "0",
+            "idx": "0",
+            "alias": null,
+            "platform": "state",
+            "entity_id": "binary_sensor.hallway_motion",
+            "from_state": {
+              "entity_id": "binary_sensor.hallway_motion",
+              "state": "off",
+              "attributes": {
+                "device_class": "motion",
+                "friendly_name": "Hallway Motion"
+              },
+              "last_changed": "2026-12-11T13:21:57.601016+00:00",
+              "last_reported": "2026-12-11T13:21:57.601016+00:00",
+              "last_updated": "2026-12-11T13:21:57.601016+00:00",
+              "context": {
+                "id": "01M9JM8ZTZYXTPGMZJXBY7G6SM",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "to_state": {
+              "entity_id": "binary_sensor.hallway_motion",
+              "state": "on",
+              "attributes": {
+                "device_class": "motion",
+                "friendly_name": "Hallway Motion"
+              },
+              "last_changed": "2026-12-11T13:21:58.115257+00:00",
+              "last_reported": "2026-12-11T13:21:58.115257+00:00",
+              "last_updated": "2026-12-11T13:21:58.115257+00:00",
+              "context": {
+                "id": "01M9JM90B0W4JS9ESQ19ZTT381",
+                "parent_id": null,
+                "user_id": "8858b89606ac4230a6ee7ade709efa44"
+              }
+            },
+            "for": null,
+            "attribute": null,
+            "description": "state of binary_sensor.hallway_motion"
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:21:58.123157+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JM90B44YJS1YVZYEEEVJ7Q",
+            "parent_id": "01M9JM90B0W4JS9ESQ19ZTT381",
+            "user_id": null
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "light",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "light.hallway_light"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/0/0": [
+      {
+        "path": "action/0/0",
+        "timestamp": "2026-12-11T13:21:58.124230+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "light.hallway_light",
+            "state": "off",
+            "attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": null,
+              "friendly_name": "Hallway Light",
+              "supported_features": 0
+            },
+            "last_changed": "2026-12-11T13:22:03.128773+00:00",
+            "last_reported": "2026-12-11T13:22:03.128773+00:00",
+            "last_updated": "2026-12-11T13:22:03.128773+00:00",
+            "context": {
+              "id": "01M9JM90B44YJS1YVZYEEEVJ7Q",
+              "parent_id": "01M9JM90B0W4JS9ESQ19ZTT381",
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.hallway_light_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/1": [
+      {
+        "path": "action/1",
+        "timestamp": "2026-12-11T13:21:58.125464+00:00",
+        "result": {
+          "delay": 5.0,
+          "done": true
+        }
+      }
+    ],
+    "action/2": [
+      {
+        "path": "action/2",
+        "timestamp": "2026-12-11T13:22:03.127522+00:00",
+        "result": {
+          "params": {
+            "domain": "light",
+            "service": "turn_off",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "light.hallway_light"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/2/0": [
+      {
+        "path": "action/2/0",
+        "timestamp": "2026-12-11T13:22:03.128191+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "light.hallway_light",
+            "state": "off",
+            "attributes": {
+              "supported_color_modes": [
+                "onoff"
+              ],
+              "color_mode": null,
+              "friendly_name": "Hallway Light",
+              "supported_features": 0
+            },
+            "last_changed": "2026-12-11T13:22:03.128773+00:00",
+            "last_reported": "2026-12-11T13:22:03.128773+00:00",
+            "last_updated": "2026-12-11T13:22:03.128773+00:00",
+            "context": {
+              "id": "01M9JM90B44YJS1YVZYEEEVJ7Q",
+              "parent_id": "01M9JM90B0W4JS9ESQ19ZTT381",
+              "user_id": null
+            }
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "input_boolean",
+            "service": "turn_off",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "input_boolean.hallway_light_state"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_01_fix",
+    "alias": "TEST-01-FIX (INC-01 / RULE-02): Pohyb v chodbe s mode restart",
+    "description": "Oprava INC-01 (RULE-02): použitie mode: restart zabezpečí prerušenie delay a reštart odpočtu pri každom novom pohybe (delay skrátené na 5s len pre rýchlu ilustráciu).",
+    "mode": "restart",
+    "trigger": [
+      {
+        "platform": "state",
+        "entity_id": "binary_sensor.hallway_motion",
+        "to": "on"
+      }
+    ],
+    "action": [
+      {
+        "action": "light.turn_on",
+        "target": {
+          "entity_id": "light.hallway_light"
+        }
+      },
+      {
+        "delay": "00:00:05"
+      },
+      {
+        "action": "light.turn_off",
+        "target": {
+          "entity_id": "light.hallway_light"
+        }
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JM90B44YJS1YVZYEEEVJ7Q",
+    "parent_id": "01M9JM90B0W4JS9ESQ19ZTT381",
+    "user_id": null
+  }
+}

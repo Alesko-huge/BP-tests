@@ -1,0 +1,183 @@
+{
+  "last_step": "action/2/then/0",
+  "run_id": "8e0e04fb839f5c06c3fec35418a2ecbc",
+  "state": "stopped",
+  "script_execution": "finished",
+  "timestamp": {
+    "start": "2026-12-11T13:24:35.759847+00:00",
+    "finish": "2026-12-11T13:24:40.768211+00:00"
+  },
+  "domain": "automation",
+  "item_id": "test_inc_10_fix",
+  "trigger": null,
+  "trace": {
+    "trigger": [
+      {
+        "path": "trigger",
+        "timestamp": "2026-12-11T13:24:35.759907+00:00",
+        "changed_variables": {
+          "this": {
+            "entity_id": "automation.test_10_fix_inc_10_rule_06_vypnutie_klimatizacie_so_spatnou_vazbou",
+            "state": "on",
+            "attributes": {
+              "id": "test_inc_10_fix",
+              "last_triggered": "2026-12-11T13:00:59.297492+00:00",
+              "mode": "single",
+              "current": 0,
+              "friendly_name": "TEST-10-FIX (INC-10 / RULE-06): Vypnutie klimatizacie so spatnou vazbou"
+            },
+            "last_changed": "2026-12-11T13:24:34.208982+00:00",
+            "last_reported": "2026-12-11T13:24:34.208982+00:00",
+            "last_updated": "2026-12-11T13:24:34.208982+00:00",
+            "context": {
+              "id": "01M9JMDRS0WB4GQX17ZREFNAXW",
+              "parent_id": null,
+              "user_id": "8858b89606ac4230a6ee7ade709efa44"
+            }
+          },
+          "trigger": {
+            "platform": null
+          }
+        }
+      }
+    ],
+    "action/0": [
+      {
+        "path": "action/0",
+        "timestamp": "2026-12-11T13:24:35.760315+00:00",
+        "changed_variables": {
+          "context": {
+            "id": "01M9JMDT9F8YMZK7K1476TZ6J8",
+            "parent_id": "01M9JMDT9F2P5E4ENBQRPVBA7T",
+            "user_id": null
+          }
+        },
+        "result": {
+          "params": {
+            "domain": "scene",
+            "service": "turn_on",
+            "service_data": {},
+            "target": {
+              "entity_id": [
+                "scene.smartthings_ac_off"
+              ]
+            }
+          },
+          "running_script": false
+        }
+      }
+    ],
+    "action/1": [
+      {
+        "path": "action/1",
+        "timestamp": "2026-12-11T13:24:35.763671+00:00",
+        "changed_variables": {
+          "wait": {
+            "remaining": 0.0,
+            "completed": false
+          }
+        },
+        "result": {
+          "wait": {
+            "remaining": 0.0,
+            "completed": false
+          }
+        }
+      }
+    ],
+    "action/2": [
+      {
+        "path": "action/2",
+        "timestamp": "2026-12-11T13:24:40.765649+00:00",
+        "result": {
+          "choice": "then"
+        }
+      }
+    ],
+    "action/2/if": [
+      {
+        "path": "action/2/if",
+        "timestamp": "2026-12-11T13:24:40.765803+00:00",
+        "result": {
+          "result": true
+        }
+      }
+    ],
+    "action/2/if/condition/0": [
+      {
+        "path": "action/2/if/condition/0",
+        "timestamp": "2026-12-11T13:24:40.765890+00:00",
+        "result": {
+          "result": true,
+          "entities": []
+        }
+      }
+    ],
+    "action/2/then/0": [
+      {
+        "path": "action/2/then/0",
+        "timestamp": "2026-12-11T13:24:40.767363+00:00",
+        "result": {
+          "params": {
+            "domain": "notify",
+            "service": "persistent_notification",
+            "service_data": {
+              "title": "POZOR: Chyba vypnutia klímy",
+              "message": "POZOR: Klimatizácia sa po odoslaní IR povelu nevypla!"
+            },
+            "target": {}
+          },
+          "running_script": false
+        }
+      }
+    ]
+  },
+  "config": {
+    "id": "test_inc_10_fix",
+    "alias": "TEST-10-FIX (INC-10 / RULE-06): Vypnutie klimatizacie so spatnou vazbou",
+    "description": "Oprava INC-10 (RULE-06): doplnenie wait_template na climate.klimatizacia == 'off' s timeoutom (skrátené z 2 min na 5s pre test) a vetvou if not wait.completed pre upozornenie.",
+    "mode": "single",
+    "trigger": [
+      {
+        "platform": "time",
+        "at": "22:00:00"
+      }
+    ],
+    "action": [
+      {
+        "action": "scene.turn_on",
+        "target": {
+          "entity_id": "scene.smartthings_ac_off"
+        }
+      },
+      {
+        "wait_template": "{{ is_state('climate.klimatizacia', 'off') }}",
+        "timeout": "00:00:05",
+        "continue_on_timeout": true
+      },
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ not wait.completed }}"
+          }
+        ],
+        "then": [
+          {
+            "action": "notify.persistent_notification",
+            "data": {
+              "title": "POZOR: Chyba vypnutia klímy",
+              "message": "POZOR: Klimatizácia sa po odoslaní IR povelu nevypla!"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "blueprint_inputs": null,
+  "context": {
+    "id": "01M9JMDT9F8YMZK7K1476TZ6J8",
+    "parent_id": "01M9JMDT9F2P5E4ENBQRPVBA7T",
+    "user_id": null
+  }
+}
