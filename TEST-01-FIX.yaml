@@ -1,0 +1,16 @@
+id: test_inc_01_fix
+alias: "TEST-01-FIX (INC-01 / RULE-02): Pohyb v chodbe s mode restart"
+description: "Oprava INC-01 (RULE-02): použitie mode: restart zabezpečí prerušenie delay a reštart odpočtu pri každom novom pohybe (delay skrátené na 5s len pre rýchlu ilustráciu)."
+mode: restart
+trigger:
+  - platform: state
+    entity_id: binary_sensor.hallway_motion
+    to: "on"
+action:
+  - action: light.turn_on
+    target:
+      entity_id: light.hallway_light
+  - delay: "00:00:05" # v produkcii 00:15:00, skrátené na 5s len pre ilustračný beh v Dockeri
+  - action: light.turn_off
+    target:
+      entity_id: light.hallway_light

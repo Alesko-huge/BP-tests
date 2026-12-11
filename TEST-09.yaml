@@ -1,0 +1,14 @@
+id: test_inc_09
+alias: "TEST-09 (INC-09 / RULE-08): State trigger s for: preruseny reloadom"
+description: "Testovacia konfigurácia pre INC-09 (RULE-08): state trigger to: 'on' s parametrom for: (v zdroji 5 minút, skrátené na 5s pre deterministické overenie) zaniká pri automation.reload."
+mode: single
+trigger:
+  - platform: state
+    entity_id: binary_sensor.sledovany_senzor
+    to: "on"
+    for:
+      seconds: 5 # v zdroji INC-09 minutes: 5, skrátené na 5s pre testovanie po limite
+action:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.akcny_clen

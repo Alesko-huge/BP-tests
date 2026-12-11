@@ -1,0 +1,16 @@
+id: test_inc_02
+alias: "TEST-02 (INC-02 / RULE-08): State trigger na climate s for: preruseny reloadom"
+description: "Testovacia konfigurácia pre INC-02 (RULE-08): state trigger na climate.kancelaria (from: 'off', for:) stráca rozbehnutý odpočet v RAM pri automation.reload alebo reštarte HA."
+mode: single
+trigger:
+  - platform: state
+    entity_id: climate.kancelaria
+    from: "off"
+    for:
+      seconds: 5 # v zdroji INC-02 sú 3 hodiny, skrátené na 5s pre deterministické overenie po limite
+action:
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.kancelaria
+    data:
+      hvac_mode: "off"

@@ -1,0 +1,12 @@
+id: test_inc_12_fix
+alias: "TEST-12-FIX (Anik et al. 2026 / RULE-09): Kanonicka hodnota stavu on na binary_sensor"
+description: "Oprava pre RULE-09: nahradenie neplatného stavu 'Open' kanonickou hodnotou 'on' uzavretej domény binary_sensor."
+mode: single
+trigger:
+  - platform: state
+    entity_id: binary_sensor.dvere
+    to: "on"
+action:
+  - action: light.turn_on
+    target:
+      entity_id: light.obyvacka

@@ -1,0 +1,22 @@
+id: test_inc_10_fix
+alias: "TEST-10-FIX (INC-10 / RULE-06): Vypnutie klimatizacie so spatnou vazbou"
+description: "Oprava INC-10 (RULE-06): doplnenie wait_template na climate.klimatizacia == 'off' s timeoutom (skrátené z 2 min na 5s pre test) a vetvou if not wait.completed pre upozornenie."
+mode: single
+trigger:
+  - platform: time
+    at: "22:00:00"
+action:
+  - action: scene.turn_on
+    target:
+      entity_id: scene.smartthings_ac_off
+  - wait_template: "{{ is_state('climate.klimatizacia', 'off') }}"
+    timeout: "00:00:05" # v ilustrácii opravy 00:02:00, skrátené na 5s pre automatizovaný beh
+    continue_on_timeout: true
+  - if:
+      - condition: template
+        value_template: "{{ not wait.completed }}"
+    then:
+      - action: notify.persistent_notification
+        data:
+          title: "POZOR: Chyba vypnutia klímy"
+          message: "POZOR: Klimatizácia sa po odoslaní IR povelu nevypla!"

@@ -1,0 +1,11 @@
+id: test_inc_10
+alias: "TEST-10 (INC-10 / RULE-06): Vypnutie klimatizacie cez neucinnu scenu"
+description: "Testovacia konfigurácia pre INC-10 (RULE-06): fire-and-forget volanie scene.turn_on na existujúcu scénu scene.smartthings_ac_off bez spätného overenia stavu climate.klimatizacia."
+mode: single
+trigger:
+  - platform: time
+    at: "22:00:00"
+action:
+  - action: scene.turn_on
+    target:
+      entity_id: scene.smartthings_ac_off

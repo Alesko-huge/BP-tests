@@ -1,0 +1,27 @@
+id: test_inc_06_fix
+alias: "TEST-06-FIX (INC-06 / RULE-06): Overenie stavu ventilu s wait_template"
+description: "Oprava INC-06 (RULE-06): overenie cieľového stavu entity pomocou wait_template s timeoutom a odoslaním varovania pri zlyhaní."
+mode: single
+trigger:
+  - platform: time
+    at: "21:00:00"
+action:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.hlavny_ventil_vody
+  - wait_template: "{{ is_state('switch.hlavny_ventil_vody', 'off') }}"
+    timeout: "00:00:05"
+    continue_on_timeout: true
+  - if:
+      - condition: template
+        value_template: "{{ wait.completed }}"
+    then:
+      - action: notify.persistent_notification
+        data:
+          title: "Voda uzavretá"
+          message: "Hlavný ventil vody bol úspešne uzavretý a stav overený."
+    else:
+      - action: notify.persistent_notification
+        data:
+          title: "Porucha uzáveru vody"
+          message: "Upozornenie: Hlavný ventil vody neprešiel do stavu off (entita je unavailable alebo neodpovedá)."

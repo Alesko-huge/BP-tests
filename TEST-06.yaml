@@ -1,0 +1,15 @@
+id: test_inc_06
+alias: "TEST-06 (INC-06 / RULE-06): Odstavenie ventilu vody bez overenia stavu"
+description: "Testovacia konfigurácia pre INC-06 (RULE-06): volanie switch.turn_off na entitu v stave unavailable bez overenia dostupnosti či výsledného stavu odošle falošnú potvrdzujúcu správu."
+mode: single
+trigger:
+  - platform: time
+    at: "21:00:00"
+action:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.hlavny_ventil_vody
+  - action: notify.persistent_notification
+    data:
+      title: "Voda uzavretá"
+      message: "Voda bola úspešne odstavená."

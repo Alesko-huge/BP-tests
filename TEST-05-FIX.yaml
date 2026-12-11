@@ -1,0 +1,18 @@
+id: test_inc_05_fix
+alias: "TEST-05-FIX (INC-05 / RULE-04): Explicitne continue_on_timeout false"
+description: "Oprava INC-05 (RULE-04): explicitné doplnenie continue_on_timeout: false okamžite ukončí beh po vypršaní timeoutu."
+mode: single
+trigger:
+  - platform: state
+    entity_id: binary_sensor.pohyb_chodba
+    to: "on"
+action:
+  - wait_for_trigger:
+      - platform: state
+        entity_id: input_boolean.nocny_rezim
+        to: "off"
+    timeout: "00:00:05" # v produkcii 00:20:00, skrátené na 5s pre automatizovaný beh
+    continue_on_timeout: false
+  - action: light.turn_on
+    target:
+      entity_id: light.chodba_plny_jas

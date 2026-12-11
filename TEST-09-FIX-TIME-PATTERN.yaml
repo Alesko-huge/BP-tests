@@ -1,0 +1,22 @@
+id: test_inc_09_fix_alt
+alias: "TEST-09-FIX-ALT (INC-09 / RULE-08): Zalozny time_pattern so stavovou podmienkou"
+description: "Alternatívna oprava INC-09 priamo zo zdroja: kombinácia state triggera s for: a záložného periodického triggera time_pattern s condition state + for."
+mode: single
+trigger:
+  - platform: state
+    entity_id: binary_sensor.sledovany_senzor
+    to: "on"
+    for:
+      minutes: 5
+  - platform: time_pattern
+    minutes: "/1"
+condition:
+  - condition: state
+    entity_id: binary_sensor.sledovany_senzor
+    state: "on"
+    for:
+      minutes: 5
+action:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.akcny_clen

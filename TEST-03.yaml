@@ -1,0 +1,16 @@
+id: test_inc_03
+alias: "TEST-03 (INC-03 / RULE-06): Spustenie nabijania z FVE bez spatnej vazby"
+description: "Testovacia konfigurácia pre INC-03 (RULE-06): príkaz switch.turn_on na wallbox odoslaný metódou fire-and-forget bez overenia reálneho nabíjacieho výkonu (notify.notify nahradené za notify.persistent_notification pre test v kontajneri)."
+mode: single
+trigger:
+  - platform: numeric_state
+    entity_id: sensor.fve_prebytok
+    above: 1500
+action:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.wallbox_charge
+  - action: notify.persistent_notification
+    data:
+      title: "Nabíjanie spustené"
+      message: "Nabíjanie spustené z prebytku FVE"

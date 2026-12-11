@@ -1,0 +1,16 @@
+id: test_inc_08_fix
+alias: "TEST-08-FIX (INC-08 / RULE-07): Idempotentne opakovanie s light.turn_on"
+description: "Oprava INC-08 (RULE-07): nahradenie relatívneho toggle absolútnou idempotentnou akciou light.turn_on."
+mode: single
+trigger:
+  - platform: state
+    entity_id: binary_sensor.pohyb
+    to: "on"
+action:
+  - repeat:
+      count: 3
+      sequence:
+        - action: light.turn_on
+          target:
+            entity_id: light.chodba
+        - delay: "00:00:02"

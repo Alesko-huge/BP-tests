@@ -1,0 +1,12 @@
+id: test_inc_12
+alias: "TEST-12 (Anik et al. 2026 / RULE-09): Neplatna hodnota stavu Open na binary_sensor"
+description: "Testovacia konfigurácia pre RULE-09 (Rešerš Vrstvy 2 – Anik et al., 2026): uzavretá doména binary_sensor prijíma iba hodnoty 'on'/'off'. Zápis to: 'Open' prejde cez HA Config Check aj Watchman bez chyby (zachytí ho až Spook), no pri reálnom otvorení dverí (off -> on) sa trigger nikdy nespustí."
+mode: single
+trigger:
+  - platform: state
+    entity_id: binary_sensor.dvere
+    to: "Open"
+action:
+  - action: light.turn_on
+    target:
+      entity_id: light.obyvacka

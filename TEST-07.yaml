@@ -1,0 +1,18 @@
+id: test_inc_07
+alias: "TEST-07 (INC-07 / RULE-03): wait_for_trigger so sablonou (for 5 min) bez timeout"
+description: "Testovacia konfigurácia pre INC-07 (RULE-03): for: minutes: 5 je vnútri šablóny, chýba nadradený timeout na úrovni wait_for_trigger; proces uviazne v current: 1 (trigger na 08:00:00 zo zdroja simulovaný cez input_button.start_ev_boost)."
+mode: single
+trigger:
+  - platform: state
+    entity_id: input_button.start_ev_boost
+action:
+  - wait_for_trigger:
+      - trigger: template
+        value_template: "{{ is_state('sensor.nabijacka_ev_status', 'Boosting') }}"
+        for:
+          seconds: 5 # v zdroji INC-07 minutes: 5, skrátené na 5s len pre ilustračný beh v Dockeri
+    continue_on_timeout: false
+  - action: notify.persistent_notification
+    data:
+      title: "Boosting overený"
+      message: "Nabíjačka je v režime Boosting aspoň 5 minút."

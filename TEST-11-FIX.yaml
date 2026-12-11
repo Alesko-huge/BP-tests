@@ -1,0 +1,35 @@
+id: test_inc_11_fix
+alias: "TEST-11-FIX (Dokumentacia HA / RULE-01): Nahrada delay za perzistentny timer"
+description: "Oprava pre RULE-01: náhrada blokujúceho delay: '02:00:00' perzistentným pomocníkom timer.electric_heater_timer (restore: true), ktorý prežije reload a záťaž spoľahlivo vypne."
+mode: restart
+trigger:
+  - platform: state
+    entity_id: input_boolean.start_electric_heater
+    to: "on"
+    id: heater_on
+  - platform: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.electric_heater_timer
+    id: timer_done
+action:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: heater_on
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.electric_heater
+          - action: timer.start
+            target:
+              entity_id: timer.electric_heater_timer
+            data:
+              duration: "00:00:08" # v produkcii 02:00:00, skrátené na 8s pre ilustračný beh po reloade
+      - conditions:
+          - condition: trigger
+            id: timer_done
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.electric_heater

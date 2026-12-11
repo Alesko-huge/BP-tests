@@ -1,0 +1,43 @@
+id: test_inc_09_fix
+alias: "TEST-09-FIX (INC-09 / RULE-08): Perzistentny timer helper (restore true)"
+description: "Oprava INC-09 (RULE-08): nahradenie neperzistentného for: pomocníkom timer.sledovany_senzor_timer (restore: true), ktorý prežije reload konfigurácie."
+mode: restart
+trigger:
+  - platform: state
+    entity_id: binary_sensor.sledovany_senzor
+    to: "on"
+    id: sensor_on
+  - platform: state
+    entity_id: binary_sensor.sledovany_senzor
+    to: "off"
+    id: sensor_off
+  - platform: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.sledovany_senzor_timer
+    id: timer_done
+action:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: sensor_on
+        sequence:
+          - action: timer.start
+            target:
+              entity_id: timer.sledovany_senzor_timer
+            data:
+              duration: "00:00:08" # v produkcii 00:05:00, skrátené na 8s pre ilustračný beh po reloade
+      - conditions:
+          - condition: trigger
+            id: sensor_off
+        sequence:
+          - action: timer.cancel
+            target:
+              entity_id: timer.sledovany_senzor_timer
+      - conditions:
+          - condition: trigger
+            id: timer_done
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.akcny_clen

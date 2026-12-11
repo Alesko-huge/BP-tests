@@ -1,0 +1,16 @@
+id: test_inc_11
+alias: "TEST-11 (Dokumentacia HA / RULE-01): Blokujuci delay 2h pred switch.turn_off"
+description: "Testovacia konfigurácia pre RULE-01 (Dokumentácia HA Timer): dlhé in-memory čakanie delay: '02:00:00' pred vypnutím kritickej záťaže zaniká pri automation.reload alebo reštarte HA."
+mode: single
+trigger:
+  - platform: state
+    entity_id: input_boolean.start_electric_heater
+    to: "on"
+action:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.electric_heater
+  - delay: "00:00:10" # v produkcii 02:00:00, skrátené na 10s len pre rýchlu laboratórnu ilustráciu
+  - action: switch.turn_off
+    target:
+      entity_id: switch.electric_heater

@@ -1,0 +1,19 @@
+id: test_inc_07_fix
+alias: "TEST-07-FIX (INC-07 / RULE-03): Doplneny nadradeny timeout a continue_on_timeout false"
+description: "Oprava INC-07 (RULE-03): definovanie nadradeného timeoutu na úrovni wait_for_trigger (v produkcii 00:15:00, skrátené na 5s pre automatizovaný beh) zaručí konečnosť a uvoľnenie zámku."
+mode: single
+trigger:
+  - platform: state
+    entity_id: input_button.start_ev_boost
+action:
+  - wait_for_trigger:
+      - trigger: template
+        value_template: "{{ is_state('sensor.nabijacka_ev_status', 'Boosting') }}"
+        for:
+          seconds: 2 # v produkcii minutes: 5, skrátené len pre ilustračný beh v Dockeri
+    timeout: "00:00:05" # v produkcii 00:15:00, skrátené na 5s pre automatizovaný test
+    continue_on_timeout: false
+  - action: notify.persistent_notification
+    data:
+      title: "Boosting overený"
+      message: "Nabíjačka je v režime Boosting aspoň 5 minút."

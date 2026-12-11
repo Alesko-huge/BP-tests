@@ -1,0 +1,17 @@
+id: test_inc_05
+alias: "TEST-05 (INC-05 / RULE-04): wait_for_trigger bez continue_on_timeout false"
+description: "Testovacia konfigurácia pre INC-05 (RULE-04): po vypršaní timeoutu čakania na koniec nočného režimu skript implicitne pokračuje (continue_on_timeout: true) na zapnutie plného jasu."
+mode: single
+trigger:
+  - platform: state
+    entity_id: binary_sensor.pohyb_chodba
+    to: "on"
+action:
+  - wait_for_trigger:
+      - platform: state
+        entity_id: input_boolean.nocny_rezim
+        to: "off"
+    timeout: "00:00:05" # v zdroji INC-05 je 00:20:00, skrátené na 5s pre automatizovaný beh
+  - action: light.turn_on
+    target:
+      entity_id: light.chodba_plny_jas

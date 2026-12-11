@@ -1,0 +1,31 @@
+id: test_inc_03_fix
+alias: "TEST-03-FIX (INC-03 / RULE-06): Nabijanie z FVE s overenim vykonu > 500 W"
+description: "Oprava INC-03 (RULE-06): po odoslaní príkazu čaká na nárast výkonu (sensor.ev_charging_power > 500 W) s definovaným timeoutom a chybovou vetvou pri zlyhaní."
+mode: single
+trigger:
+  - platform: numeric_state
+    entity_id: sensor.fve_prebytok
+    above: 1500
+action:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.wallbox_charge
+  - wait_for_trigger:
+      - platform: numeric_state
+        entity_id: sensor.ev_charging_power
+        above: 500
+    timeout: "00:00:05" # v produkcii napr. 00:00:30, skrátené na 5s pre automatizovaný beh
+    continue_on_timeout: true
+  - if:
+      - condition: template
+        value_template: "{{ wait.completed }}"
+    then:
+      - action: notify.persistent_notification
+        data:
+          title: "Nabíjanie overené"
+          message: "Overené: Nabíjanie EV prebieha z prebytkov FVE (výkon > 500 W)."
+    else:
+      - action: notify.persistent_notification
+        data:
+          title: "Chyba nabíjania"
+          message: "Upozornenie: Wallbox nezaznamenal odber prúdu. Nabíjanie zlyhalo."
